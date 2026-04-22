@@ -772,4 +772,89 @@ skos:Concept rdf:type owl:Class .
                                                                     skos:prefLabel "weighted recall" .
 
 
+#################################################################
+#    Modern ML Metrics (Added for 2024-2026 coverage)
+#################################################################
+
+### Time Series Metrics
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/MASE
+:MASE rdf:type owl:NamedIndividual ,
+                  skos:Concept ;
+         skos:definition """MASE (Mean Absolute Scaled Error) is a scale-independent error metric used for time series forecasting. It is computed as the mean absolute error of the forecast divided by the mean absolute error of a naive seasonal random walk forecast. Values < 1 indicate the forecast is better than the naive seasonal baseline.""" ;
+         skos:prefLabel "MASE" ;
+         skos:altLabel "Mean Absolute Scaled Error" ;
+         skos:broader :error .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/sMAPE
+:sMAPE rdf:type owl:NamedIndividual ,
+                   skos:Concept ;
+          skos:definition """sMAPE (Symmetric Mean Absolute Percentage Error) is a symmetric percentage error metric used in time series forecasting. Unlike MAPE, it avoids division by zero issues by using the average of actual and forecasted values in the denominator, making it more reliable for forecasts near zero.""" ;
+          skos:prefLabel "sMAPE" ;
+          skos:altLabel "Symmetric Mean Absolute Percentage Error" ;
+          skos:broader :error .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/OWA
+:OWA rdf:type owl:NamedIndividual ,
+                 skos:Concept ;
+        skos:definition """OWA (Overall Weighted Average) is a composite metric used in the M3 competition for time series forecasting. It combines MASE and sMAPE into a single normalized measure, where lower values indicate better forecasting performance relative to both seasonal naive and non-seasonal naive baselines.""" ;
+        skos:prefLabel "OWA" ;
+        skos:altLabel "Overall Weighted Average" ;
+        skos:broader :error .
+
+### Generative Model Metrics
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/FID
+:FID rdf:type owl:NamedIndividual ,
+                 skos:Concept ;
+        skos:definition """FID (Frechet Inception Distance) measures the distance between feature distributions of real and generated images. Lower values indicate better generative quality. It is the standard metric for evaluating diffusion models and GANs.""" ;
+        skos:prefLabel "FID" ;
+        skos:altLabel "Frechet Inception Distance" ;
+        skos:broader :quality .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/ELBO
+:ELBO rdf:type owl:NamedIndividual ,
+                  skos:Concept ;
+         skos:definition """ELBO (Evidence Lower Bound) is the variational lower bound used in VAEs and diffusion models. Maximizing ELBO corresponds to minimizing the reconstruction error plus the KL divergence between the posterior and prior distributions.""" ;
+         skos:prefLabel "ELBO" ;
+         skos:altLabel "Evidence Lower Bound" ;
+         skos:broader :error .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/CLIPScore
+:CLIPScore rdf:type owl:NamedIndividual ,
+                     skos:Concept ;
+            skos:definition """CLIPScore measures the alignment between images and text using CLIP model embeddings. Higher values indicate better alignment between generated images and their text descriptions. Used for evaluating multi-modal models and text-to-image generation quality.""" ;
+            skos:prefLabel "CLIPScore" ;
+            skos:broader :quality .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/InceptionScore
+:InceptionScore rdf:type owl:NamedIndividual ,
+                           skos:Concept ;
+                  skos:definition """IS (Inception Score) evaluates GAN quality by measuring diversity and quality of generated images using Inception network predictions. Higher scores indicate better quality and diversity of generated samples.""" ;
+                  skos:prefLabel "Inception Score" ;
+                  skos:altLabel "IS" ;
+                  skos:broader :quality .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/Perplexity
+:Perplexity rdf:type owl:NamedIndividual ,
+                       skos:Concept ;
+              skos:definition """Perplexity measures how well a language model predicts a sample. Lower perplexity indicates better predictive performance. Commonly used to evaluate autoregressive language models.""" ;
+              skos:prefLabel "Perplexity" ;
+              skos:broader :quality .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/BLEU
+:BLEU rdf:type owl:NamedIndividual ,
+                 skos:Concept ;
+        skos:definition """BLEU (Bilingual Evaluation Understudy) is a metric for evaluating the quality of text which has been machine-translated from one natural language to another. Higher scores indicate better match to reference translations.""" ;
+        skos:prefLabel "BLEU" ;
+        skos:broader :quality .
+
+###  http://w3id.org/mlso/vocab/evaluation_measure/ROUGE_L
+:ROUGE_L rdf:type owl:NamedIndividual ,
+                      skos:Concept ;
+             skos:definition """ROUGE-L (Longest Common Subsequence) measures the longest common subsequence between generated text and reference text. Used for evaluating text summarization and generation tasks.""" ;
+             skos:prefLabel "ROUGE-L" ;
+             skos:broader :quality .
+
+
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi

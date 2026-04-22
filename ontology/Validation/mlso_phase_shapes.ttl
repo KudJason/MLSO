@@ -1,0 +1,453 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix mls: <http://w3id.org/mlso/vocab/core/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix algo: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix lm: <http://w3id.org/mlso/vocab/learning_method/> .
+@prefix em: <http://w3id.org/mlso/vocab/evaluation_measure/> .
+
+#################################################################
+# MLSO Comprehensive SHACL Shapes
+# Validates MLSO Phase 1-4 Enhancements
+#################################################################
+
+#################################################################
+# ADAPTER SHAPES
+#################################################################
+
+algo:AdapterShape a sh:NodeShape ;
+  sh:targetClass algo:Adapter ;
+  sh:property [
+    sh:path mlso:hasLoraRank ;
+    sh:datatype xsd:integer ;
+    sh:in (4 8 16 32 64 128) ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasLoraAlpha ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasBaseModel ;
+    sh:class mls:Model ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasTargetModules ;
+    sh:datatype xsd:string ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasTrainableParameterRatio ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasLoraDropout ;
+    sh:datatype xsd:decimal ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasAdapterType ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:basedOnModel ;
+    sh:class mls:Model ;
+  ] .
+
+#################################################################
+# KNOWLEDGE DISTILLATION SHAPES
+#################################################################
+
+algo:KnowledgeDistillationShape a sh:NodeShape ;
+  sh:targetClass algo:KnowledgeDistillation ;
+  sh:property [
+    sh:path mlso:hasTeacherModel ;
+    sh:class mls:Algorithm ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasStudentModel ;
+    sh:class mls:Algorithm ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasDistillationTemperature ;
+    sh:datatype xsd:float ;
+    sh:minInclusive 1.0 ;
+    sh:maxInclusive 10.0 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasDistillationAlpha ;
+    sh:datatype xsd:float ;
+    sh:minInclusive 0.0 ;
+    sh:maxInclusive 1.0 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasDistillationLoss ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:distilledFrom ;
+    sh:class mls:Algorithm ;
+  ] ;
+  sh:property [
+    sh:path mlso:distillsTo ;
+    sh:class mls:Algorithm ;
+  ] .
+
+#################################################################
+# DIFFUSION MODEL SHAPES
+#################################################################
+
+algo:DiffusionModelShape a sh:NodeShape ;
+  sh:targetClass algo:DiffusionModel .
+
+algo:DDPMShape a sh:NodeShape ;
+  sh:targetClass algo:DDPM .
+
+algo:StableDiffusionShape a sh:NodeShape ;
+  sh:targetClass algo:StableDiffusion .
+
+algo:ScoreMatchingShape a sh:NodeShape ;
+  sh:targetClass algo:ScoreMatching .
+
+#################################################################
+# DISTRIBUTED TRAINING SHAPES
+#################################################################
+
+algo:DistributedTrainingShape a sh:NodeShape ;
+  sh:targetClass algo:DistributedTraining .
+
+algo:DataParallelShape a sh:NodeShape ;
+  sh:targetClass algo:DataParallel .
+
+algo:ModelParallelShape a sh:NodeShape ;
+  sh:targetClass algo:ModelParallel .
+
+algo:PipelineParallelShape a sh:NodeShape ;
+  sh:targetClass algo:PipelineParallel .
+
+algo:TensorParallelShape a sh:NodeShape ;
+  sh:targetClass algo:TensorParallel .
+
+algo:DeepSpeedShape a sh:NodeShape ;
+  sh:targetClass algo:DeepSpeed .
+
+algo:FSDPShape a sh:NodeShape ;
+  sh:targetClass algo:FSDP .
+
+algo:ZeROShape a sh:NodeShape ;
+  sh:targetClass algo:ZeRO .
+
+algo:FlashAttentionShape a sh:NodeShape ;
+  sh:targetClass algo:FlashAttention .
+
+#################################################################
+# MULTI-MODAL LEARNING SHAPES
+#################################################################
+
+lm:MultiModalLearningShape a sh:NodeShape ;
+  sh:targetClass lm:MultiModalLearning ;
+  sh:property [
+    sh:path mlso:hasFusionStrategy ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasFusionOperator ;
+    sh:datatype xsd:string ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasModalityPairing ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasImageEncoder ;
+    sh:class mls:Algorithm ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasTextEncoder ;
+    sh:class mls:Algorithm ;
+  ] .
+
+lm:FusionStrategyShape a sh:NodeShape ;
+  sh:targetClass lm:FusionStrategy .
+
+lm:early_fusionShape a sh:NodeShape ;
+  sh:targetClass lm:early_fusion .
+
+lm:late_fusionShape a sh:NodeShape ;
+  sh:targetClass lm:late_fusion .
+
+lm:intermediate_fusionShape a sh:NodeShape ;
+  sh:targetClass lm:intermediate_fusion .
+
+lm:ModalityPairingShape a sh:NodeShape ;
+  sh:targetClass lm:ModalityPairing .
+
+lm:ImageTextPairingShape a sh:NodeShape ;
+  sh:targetClass lm:ImageTextPairing .
+
+lm:ImageClassificationShape a sh:NodeShape ;
+  sh:targetClass lm:ImageClassification .
+
+#################################################################
+# CONTRASTIVE LEARNING SHAPES
+#################################################################
+
+lm:ContrastiveLearningShape a sh:NodeShape ;
+  sh:targetClass lm:ContrastiveLearning ;
+  sh:property [
+    sh:path mlso:hasContrastiveTemperature ;
+    sh:datatype xsd:float ;
+    sh:minInclusive 0.0 ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasProjectionDimension ;
+    sh:datatype xsd:integer ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasAugmentationStrategy ;
+    sh:datatype xsd:string ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasContrastiveLossType ;
+    sh:class skos:Concept ;
+  ] .
+
+#################################################################
+# SELF-SUPERVISED LEARNING SHAPES
+#################################################################
+
+lm:SelfSupervisedLearningShape a sh:NodeShape ;
+  sh:targetClass lm:SelfSupervisedLearning ;
+  sh:property [
+    sh:path mlso:hasLearningStage ;
+    sh:datatype xsd:string ;
+    sh:in ("pretext" "downstream") ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasPretrainTask ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasDownstreamTask ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:wasPretrainedFrom ;
+    sh:class mls:Run ;
+  ] ;
+  sh:property [
+    sh:path mlso:producesRepresentation ;
+    sh:class mls:Model ;
+  ] ;
+  sh:property [
+    sh:path mlso:usesRepresentation ;
+    sh:class mls:Model ;
+  ] .
+
+#################################################################
+# RAG AND AGENT SHAPES
+#################################################################
+
+lm:RetrievalAugmentedGenerationShape a sh:NodeShape ;
+  sh:targetClass lm:RetrievalAugmentedGeneration ;
+  sh:property [
+    sh:path mlso:hasRetrievalMethod ;
+    sh:datatype xsd:string ;
+    sh:in ("dense" "sparse" "hybrid" "bm25") ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasTopK ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:maxInclusive 100 ;
+  ] .
+
+lm:KnowledgeBaseShape a sh:NodeShape ;
+  sh:targetClass lm:KnowledgeBase ;
+  sh:property [
+    sh:path mlso:hasChunkSize ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+  ] .
+
+lm:VectorDatabaseShape a sh:NodeShape ;
+  sh:targetClass lm:VectorDatabase ;
+  sh:property [
+    sh:path mlso:hasEmbeddingModel ;
+    sh:class mls:Algorithm ;
+  ] .
+
+lm:LLMAgentShape a sh:NodeShape ;
+  sh:targetClass lm:LLMAgent ;
+  sh:property [
+    sh:path mlso:hasAgentStrategy ;
+    sh:class skos:Concept ;
+  ] ;
+  sh:property [
+    sh:path mlso:hasMaxIterations ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:maxInclusive 1000 ;
+  ] .
+
+lm:ToolUseShape a sh:NodeShape ;
+  sh:targetClass lm:ToolUse ;
+  sh:property [
+    sh:path mlso:hasToolName ;
+    sh:datatype xsd:string ;
+  ] .
+
+lm:ReActShape a sh:NodeShape ;
+  sh:targetClass lm:ReAct .
+
+lm:ChainOfThoughtShape a sh:NodeShape ;
+  sh:targetClass lm:ChainOfThought .
+
+#################################################################
+# LINEAGE RELATIONSHIP SHAPES
+#################################################################
+
+mlso:basedOnModelShape a sh:PropertyShape ;
+  sh:path mlso:basedOnModel ;
+  sh:class mls:Model .
+
+mlso:distilledFromShape a sh:PropertyShape ;
+  sh:path mlso:distilledFrom ;
+  sh:class mls:Algorithm .
+
+mlso:distillsToShape a sh:PropertyShape ;
+  sh:path mlso:distillsTo ;
+  sh:class mls:Algorithm .
+
+mlso:wasPretrainedFromShape a sh:PropertyShape ;
+  sh:path mlso:wasPretrainedFrom ;
+  sh:class mls:Run .
+
+mlso:producesRepresentationShape a sh:PropertyShape ;
+  sh:path mlso:producesRepresentation ;
+  sh:class mls:Model .
+
+mlso:usesRepresentationShape a sh:PropertyShape ;
+  sh:path mlso:usesRepresentation ;
+  sh:class mls:Model .
+
+mlso:realizedByShape a sh:PropertyShape ;
+  sh:path mlso:realizedBy ;
+  sh:class mls:Algorithm .
+
+mlso:hasEvaluationProcedureShape a sh:PropertyShape ;
+  sh:path mlso:hasEvaluationProcedure ;
+  sh:class mls:EvaluationProcedure .
+
+mlso:characterizesDatasetShape a sh:PropertyShape ;
+  sh:path mlso:characterizesDataset ;
+  sh:class <http://w3id.org/mlso/vocab/dataset_characteristic/DatasetCharacteristic> .
+
+mlso:computedByShape a sh:PropertyShape ;
+  sh:path mlso:computedBy ;
+  sh:class mls:Run .
+
+#################################################################
+# EVALUATION METRIC SHAPES
+#################################################################
+
+em:MAE a sh:NodeShape ;
+  sh:targetClass em:MAE .
+
+em:MASEShape a sh:NodeShape ;
+  sh:targetClass em:MASE .
+
+em:sMAPEShape a sh:NodeShape ;
+  sh:targetClass em:sMAPE .
+
+em:FIDShape a sh:NodeShape ;
+  sh:targetClass em:FID .
+
+em:InceptionScoreShape a sh:NodeShape ;
+  sh:targetClass em:InceptionScore .
+
+em:ELBOShape a sh:NodeShape ;
+  sh:targetClass em:ELBO .
+
+em:CLIPScoreShape a sh:NodeShape ;
+  sh:targetClass em:CLIPScore .
+
+em:PerplexityShape a sh:NodeShape ;
+  sh:targetClass em:Perplexity .
+
+em:BLEUShape a sh:NodeShape ;
+  sh:targetClass em:BLEU .
+
+em:ROUGEShape a sh:NodeShape ;
+  sh:targetClass em:ROUGE .
+
+em:ROUGE-LShape a sh:NodeShape ;
+  sh:targetClass em:ROUGE-L .
+
+#################################################################
+# CORE ML-SCHEMA SHAPES
+#################################################################
+
+mls:AlgorithmShape a sh:NodeShape ;
+  sh:targetClass mls:Algorithm .
+
+mls:ModelShape a sh:NodeShape ;
+  sh:targetClass mls:Model .
+
+mls:RunShape a sh:NodeShape ;
+  sh:targetClass mls:Run ;
+  sh:property [
+    sh:path mls:executes ;
+    sh:class mls:Algorithm ;
+  ] ;
+  sh:property [
+    sh:path mls:hasInput ;
+    sh:class mls:Data ;
+  ] ;
+  sh:property [
+    sh:path mls:hasOutput ;
+    sh:class mls:Data ;
+  ] .
+
+mls:DatasetShape a sh:NodeShape ;
+  sh:targetClass mls:Dataset ;
+  sh:property [
+    sh:path mls:hasFeature ;
+    sh:class mls:Feature ;
+  ] .
+
+mls:EvaluationMeasureShape a sh:NodeShape ;
+  sh:targetClass mls:EvaluationMeasure .
+
+mls:EvaluationProcedureShape a sh:NodeShape ;
+  sh:targetClass mls:EvaluationProcedure .
+
+mls:ModelEvaluationShape a sh:NodeShape ;
+  sh:targetClass mls:ModelEvaluation ;
+  sh:property [
+    sh:path mls:hasMeasure ;
+    sh:class mls:EvaluationMeasure ;
+  ] ;
+  sh:property [
+    sh:path mls:hasProcedure ;
+    sh:class mls:EvaluationProcedure ;
+  ] ;
+  sh:property [
+    sh:path mls:evaluates ;
+    sh:class mls:Model ;
+  ] .
+
+mls:TaskShape a sh:NodeShape ;
+  sh:targetClass mls:Task .
+
+mls:FeatureShape a sh:NodeShape ;
+  sh:targetClass mls:Feature .
+
+#################################################################
+# END OF MLSO SHACL SHAPES
+#################################################################

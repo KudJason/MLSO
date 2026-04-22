@@ -1,0 +1,131 @@
+@prefix : <http://example.org/mlso/> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix mls: <http://w3id.org/mlso/vocab/core/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix algo: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix lm: <http://w3id.org/mlso/vocab/learning_method/> .
+@prefix em: <http://w3id.org/mlso/vocab/evaluation_measure/> .
+
+#################################################################
+# VALID INSTANCES (Should pass SHACL validation)
+#################################################################
+
+##### VALID LoRA ADAPTER #####
+:validLora a algo:Adapter ;
+  mlso:hasLoraRank 16 ;
+  mlso:hasLoraAlpha 32 ;
+  mlso:hasBaseModel :llama2_7b_model ;
+  mlso:hasTargetModules "q_proj,v_proj"^^xsd:string ;
+  mlso:hasTrainableParameterRatio 0.01 ;
+  mlso:hasLoraDropout 0.05 .
+
+##### VALID KNOWLEDGE DISTILLATION #####
+:validDistillation a algo:KnowledgeDistillation ;
+  mlso:hasTeacherModel :gpt4_teacher ;
+  mlso:hasStudentModel :llama2_7b_student ;
+  mlso:hasDistillationTemperature 3.5 ;
+  mlso:hasDistillationAlpha 0.7 ;
+  mlso:hasDistillationLoss em:KL_Divergence .
+
+##### VALID RAG PIPELINE #####
+:validRAG a lm:RetrievalAugmentedGeneration ;
+  mlso:hasRetrievalMethod "dense"^^xsd:string ;
+  mlso:hasTopK 5 .
+
+##### VALID LLM AGENT #####
+:validAgent a lm:LLMAgent ;
+  mlso:hasAgentStrategy lm:ReAct ;
+  mlso:hasMaxIterations 50 .
+
+##### VALID MULTI-MODAL #####
+:validMultiModal a lm:MultiModalLearning ;
+  mlso:hasFusionStrategy lm:late_fusion ;
+  mlso:hasImageEncoder :clip_vit ;
+  mlso:hasTextEncoder :clip_text .
+
+##### VALID CONTRASTIVE LEARNING #####
+:validContrastive a lm:ContrastiveLearning ;
+  mlso:hasContrastiveTemperature 0.07 ;
+  mlso:hasProjectionDimension 128 .
+
+##### VALID SELF-SUPERVISED LEARNING #####
+:validSSL a lm:SelfSupervisedLearning ;
+  mlso:hasLearningStage "pretext"^^xsd:string ;
+  mlso:wasPretrainedFrom :pretrain_run_001 ;
+  mlso:producesRepresentation :encoder_model .
+
+##### VALID KNOWLEDGE BASE #####
+:validKB a lm:KnowledgeBase ;
+  mlso:hasChunkSize 512 .
+
+##### VALID VECTOR DATABASE #####
+:validVectorDB a lm:VectorDatabase ;
+  mlso:hasEmbeddingModel :text_embedding_ada .
+
+##### VALID TOOL USE #####
+:validToolUse a lm:ToolUse ;
+  mlso:hasToolName "web_search"^^xsd:string .
+
+#################################################################
+# INVALID INSTANCES (Should fail SHACL validation)
+#################################################################
+
+##### INVALID: LoRA rank not in allowed values #####
+:invalidLora1 a algo:Adapter ;
+  mlso:hasLoraRank 15 ;  # Not in (4, 8, 16, 32, 64, 128)
+  mlso:hasLoraAlpha 30 ;
+  mlso:hasBaseModel :llama2_7b_model .
+
+##### INVALID: LoRA alpha negative #####
+:invalidLora2 a algo:Adapter ;
+  mlso:hasLoraRank 16 ;
+  mlso:hasLoraAlpha -5 ;  # Should be >= 1
+  mlso:hasBaseModel :llama2_7b_model .
+
+##### INVALID: Trainable parameter ratio > 1.0 #####
+:invalidLora3 a algo:Adapter ;
+  mlso:hasLoraRank 16 ;
+  mlso:hasLoraAlpha 32 ;
+  mlso:hasBaseModel :llama2_7b_model ;
+  mlso:hasTrainableParameterRatio 1.5 .  # Should be <= 1.0
+
+##### INVALID: Missing teacher model in distillation #####
+:invalidDistillation a algo:KnowledgeDistillation ;
+  mlso:hasStudentModel :llama2_7b_student ;
+  mlso:hasDistillationTemperature 5.0 .
+
+##### INVALID: Temperature out of range #####
+:invalidDistillation2 a algo:KnowledgeDistillation ;
+  mlso:hasTeacherModel :gpt4_teacher ;
+  mlso:hasStudentModel :llama2_7b_student ;
+  mlso:hasDistillationTemperature 15.0 .  # Should be <= 10.0
+
+##### INVALID: RAG TopK > 100 #####
+:invalidRAG a lm:RetrievalAugmentedGeneration ;
+  mlso:hasRetrievalMethod "dense"^^xsd:string ;
+  mlso:hasTopK 200 .  # Should be <= 100
+
+##### INVALID: RAG TopK < 1 #####
+:invalidRAG2 a lm:RetrievalAugmentedGeneration ;
+  mlso:hasRetrievalMethod "dense"^^xsd:string ;
+  mlso:hasTopK 0 .  # Should be >= 1
+
+##### INVALID: Agent MaxIterations negative #####
+:invalidAgent a lm:LLMAgent ;
+  mlso:hasAgentStrategy lm:ReAct ;
+  mlso:hasMaxIterations -10 .  # Should be >= 1
+
+##### INVALID: Invalid retrieval method enum #####
+:invalidRAG3 a lm:RetrievalAugmentedGeneration ;
+  mlso:hasRetrievalMethod "invalid_method"^^xsd:string ;
+  mlso:hasTopK 5 .
+
+##### INVALID: SSL Learning Stage not in enum #####
+:invalidSSL a lm:SelfSupervisedLearning ;
+  mlso:hasLearningStage "invalid_stage"^^xsd:string .
+
+#################################################################
+# END OF EXAMPLE INSTANCES
+#################################################################

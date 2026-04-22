@@ -48,8 +48,7 @@ skos:Concept rdf:type owl:Class .
                                  :holdout ,
                                  :leave_one_out ,
                                  :test_then_train ;
-                     skos:prefLabel <http://w3id.org/mlso/vocab/estimation_procedure/learning_curve> ,
-                                    "Estimation Procedure" .
+skos:prefLabel "Estimation Procedure" .
 
 
 ###  http://w3id.org/mlso/vocab/estimation_procedure/crossvalidation

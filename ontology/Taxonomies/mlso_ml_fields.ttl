@@ -83,8 +83,8 @@ skos:Concept rdf:type owl:Class .
                          skos:prefLabel "DNA Sequences Classification" .
 
 
-###  http://w3id.org/mlso/vocab/ml_field/ComputationalAdversiting
-:ComputationalAdversiting rdf:type owl:NamedIndividual ,
+###  http://w3id.org/mlso/vocab/ml_field/ComputationalAdvertising
+:ComputationalAdvertising rdf:type owl:NamedIndividual ,
                                    skos:Concept ;
                           skos:definition "Computational advertising refers to the application of machine learning algorithms and computational techniques to optimize and personalize the delivery of online advertisements. This field involves analyzing vast amounts of user data, including browsing history, preferences, and behavior, to tailor advertisements to individual users or target audiences. Through real-time bidding, predictive modeling, and other machine learning approaches, computational advertising aims to maximize the relevance and effectiveness of ads, ultimately improving the return on investment for advertisers. This dynamic and data-driven approach enhances the efficiency of digital advertising campaigns, ensuring that users are presented with content that aligns with their interests and behaviors." ;
                           skos:prefLabel "Computational Adversiting" .
@@ -148,7 +148,7 @@ skos:Concept rdf:type owl:Class .
                                   :BrainMachineInterfaces ,
                                   :Cheminformatics ,
                                   :ClassifyingDNAsequences ,
-                                  :ComputationalAdversiting ,
+                                  :ComputationalAdvertising ,
                                   :ComputationalFinance ,
                                   :ComputerVision ,
                                   :FactPrediction ,
@@ -162,7 +162,7 @@ skos:Concept rdf:type owl:Class .
                                   :NaturalLanguageProcessing ,
                                   :ObjectDetection ,
                                   :Optimization ,
-                                  :RecomenderSystems ,
+                                  :RecommenderSystems ,
                                   :Robotics ,
                                   :SearchEngines ,
                                   :SentimentAnalysis ,
@@ -217,8 +217,8 @@ skos:Concept rdf:type owl:Class .
               skos:prefLabel "Optimization" .
 
 
-###  http://w3id.org/mlso/vocab/ml_field/RecomenderSystems
-:RecomenderSystems rdf:type owl:NamedIndividual ,
+###  http://w3id.org/mlso/vocab/ml_field/RecommenderSystems
+:RecommenderSystems rdf:type owl:NamedIndividual ,
                             skos:Concept ;
                    skos:definition "Recommender systems, also known as recommendation systems or engines, are applications of machine learning and data analysis that provide personalized suggestions to users. The primary goal of recommender systems is to predict and recommend items that users are likely to be interested in, based on their preferences, behavior, and historical interactions with the system." ;
                    skos:prefLabel "Recomender Systems" .

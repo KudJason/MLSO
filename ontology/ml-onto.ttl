@@ -398,6 +398,82 @@ prov:atLocation rdf:type owl:ObjectProperty ;
 
 
 #################################################################
+#    MLSO Enhancement: Lineage and Provenance Relationships (Phase 3)
+#################################################################
+
+###  http://w3id.org/mlso/basedOnModel
+mlso:basedOnModel rdf:type owl:ObjectProperty ;
+    rdfs:domain :Adapter ;
+    rdfs:range mls:Model ;
+    rdfs:comment "Links an adapter to the base/foundation model it was fine-tuned from."@en ;
+    rdfs:label "based on model" .
+
+###  http://w3id.org/mlso/distilledFrom
+mlso:distilledFrom rdf:type owl:ObjectProperty ;
+    owl:inverseOf mlso:distillsTo ;
+    rdfs:domain mls:Algorithm ;
+    rdfs:range mls:Algorithm ;
+    rdfs:comment "Links a student model to its teacher model in knowledge distillation."@en ;
+    rdfs:label "distilled from" .
+
+###  http://w3id.org/mlso/distillsTo
+mlso:distillsTo rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:Algorithm ;
+    rdfs:range mls:Algorithm ;
+    rdfs:comment "Links a teacher model to its student model in knowledge distillation."@en ;
+    rdfs:label "distills to" .
+
+###  http://w3id.org/mlso/wasPretrainedFrom
+mlso:wasPretrainedFrom rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:Run ;
+    rdfs:range mls:Run ;
+    rdfs:comment "Links a downstream run to the pretext run it uses representations from."@en ;
+    rdfs:label "was pre-trained from" .
+
+###  http://w3id.org/mlso/producesRepresentation
+mlso:producesRepresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:Run ;
+    rdfs:range mls:Model ;
+    rdfs:comment "Links a pretext training run to the encoder/representation it produces."@en ;
+    rdfs:label "produces representation" .
+
+###  http://w3id.org/mlso/usesRepresentation
+mlso:usesRepresentation rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:Run ;
+    rdfs:range mls:Model ;
+    rdfs:comment "Links a downstream run to the representation it uses."@en ;
+    rdfs:label "uses representation" .
+
+###  http://w3id.org/mlso/realizedBy
+mlso:realizedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain skos:Concept ;
+    rdfs:range mls:Algorithm ;
+    rdfs:comment "Links a taxonomy algorithm concept to its actual runtime instance."@en ;
+    rdfs:label "realized by" .
+
+###  http://w3id.org/mlso/hasEvaluationProcedure
+mlso:hasEvaluationProcedure rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:ModelEvaluation ;
+    rdfs:range mls:EvaluationProcedure ;
+    rdfs:comment "Links an evaluation to its evaluation procedure context."@en ;
+    rdfs:label "has evaluation procedure" .
+
+###  http://w3id.org/mlso/characterizesDataset
+mlso:characterizesDataset rdf:type owl:ObjectProperty ;
+    rdfs:domain mls:ModelEvaluation ;
+    rdfs:range mlso:DatasetCharacteristic ;
+    rdfs:comment "Links an evaluation result to the dataset characteristic it computes."@en ;
+    rdfs:label "characterizes dataset" .
+
+###  http://w3id.org/mlso/computedBy
+mlso:computedBy rdf:type owl:ObjectProperty ;
+    rdfs:domain mlso:DatasetCharacteristic ;
+    rdfs:range mls:Run ;
+    rdfs:comment "Links a landmarker dataset characteristic to the run that computed it."@en ;
+    rdfs:label "computed by" .
+
+
+#################################################################
 #    Data properties
 #################################################################
 

@@ -114,7 +114,7 @@ skos:Concept rdf:type owl:Class .
                                     :REP_Tree ,
                                     :Random_Tree ,
                                     :Standard_Deviation ,
-                                    :auto_corellation ,
+                                    :auto_correlation ,
                                     :cfs_subject_evaluation ;
                         skos:prefLabel "Dataset Characteristic" .
 
@@ -312,8 +312,8 @@ skos:Concept rdf:type owl:Class .
                     skos:prefLabel "Standard Deviation" .
 
 
-###  http://w3id.org/mlso/vocab/dataset_characteristic/auto_corellation
-:auto_corellation rdf:type owl:NamedIndividual ,
+###  http://w3id.org/mlso/vocab/dataset_characteristic/auto_correlation
+:auto_correlation rdf:type owl:NamedIndividual ,
                            skos:Concept ;
 		  skos:definition "Average class difference between consecutive instances.";
                   skos:prefLabel "Auto Correlation" .

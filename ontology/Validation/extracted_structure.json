@@ -1,0 +1,1356 @@
+{
+  "classes": {
+    "http://w3id.org/mlso/vocab/dataset_characteristic/AreaUnderCurveMeasurement": {
+      "label": "Area Under Curve Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/CFS_Subject_Eval_Decision_Stump": {
+      "label": "CFS Subject Eval Decision Stump",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/CFS_Subject_Eval_KNN1N": {
+      "label": "CFS Subject Eval KNN1N",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/CFS_Subject_Eval_Naive_Bayes": {
+      "label": "CFS Subject Eval Naive Bayes",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/ClassEntropy": {
+      "label": "Class Entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Decision_Stump": {
+      "label": "Decision Stump",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Entropy": {
+      "label": "Entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/ErrorRateMeasurement": {
+      "label": "Error Rate Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/J48AreaUnderCurve": {
+      "label": "J48 Area Under Curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/J48ErrorRate": {
+      "label": "J48 Error Rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/J48Kappa": {
+      "label": "J48 Kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/J48_Measurement": {
+      "label": "J48 Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/KNN1N": {
+      "label": "KNN1N",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/KappaMeasurement": {
+      "label": "Kappa Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/MaxAttributeEntropy": {
+      "label": "Max Attribute Entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Maximum_Measurement": {
+      "label": "Maximum Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Mean_Measurement": {
+      "label": "Mean Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/MinAttributeEntropy": {
+      "label": "Min Attribute Entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Minimum_Measurement": {
+      "label": "Minimum Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Naive_Bayes_Measurement": {
+      "label": "Naive Bayes Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Quantity_Measurement": {
+      "label": "Quantity Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Quartile_Measurement": {
+      "label": "Quartile Measurement",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/REP_Tree": {
+      "label": "REP Tree",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Random_Tree": {
+      "label": "Random Tree",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/Standard_Deviation": {
+      "label": "Standard Deviation",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/auto_correlation": {
+      "label": "Auto Correlation",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subject_eval_decision_stump_error_rate": {
+      "label": "CFS Subject Eval Decision Stump error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subject_evaluation": {
+      "label": "CFS Subject Evaluation",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subset_eval_decision_stump_auc": {
+      "label": "CFS Subject Eval Decision Stump area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subset_eval_decision_stump_kappa": {
+      "label": "CFS Subject Eval Decision Stump kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subset_eval_naive_bayes_auc": {
+      "label": "CFS Subject Eval Naive Bayes area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subset_eval_naive_bayes_err_rate": {
+      "label": "CFS Subject Eval Naive Bayes error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/cfs_subset_eval_naive_bayes_kappa": {
+      "label": "CFS Subject Eval Naive Bayes kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/csf_subject_eval_knn1n_auc": {
+      "label": "CFS Subject Eval KNN1N area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/csf_subject_eval_knn1n_err_rate": {
+      "label": "CFS Subject Eval KNN1N error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/csf_subject_eval_knn1n_kappa": {
+      "label": "CFS Subject Eval KNN1N kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/decision_stump_auc": {
+      "label": "Decision Stump area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/decision_stump_err_rate": {
+      "label": "Decision Stump error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/decision_stump_kappa": {
+      "label": "Decision Stump kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/equivalent_number_of_atts": {
+      "label": "equivalent number of atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_00001_area_under_curve": {
+      "label": "j48 00001 area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_00001_error_rate": {
+      "label": "j48 00001 error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_00001_kappa": {
+      "label": "j48 00001 kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_0001_area_under_curve": {
+      "label": "j48 0001. area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_0001_error_rate": {
+      "label": "j48 0001 error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_0001_kappa": {
+      "label": "j48 0001 kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_001_area_under_curve": {
+      "label": "j48 001. area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_001_error_rate": {
+      "label": "j48 001 error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/j48_001_kappa": {
+      "label": "j48 001 kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/knn1n_area_under_curve": {
+      "label": "knn1n area under curve",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/knn1n_error_rate": {
+      "label": "knn1n error rate",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/knn1n_kappa": {
+      "label": "knn1n kappa",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/majority_class_size": {
+      "label": "majority class size",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_kurtosis_of_numeric_atts": {
+      "label": "max kurtosis of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_means_of_numeric_atts": {
+      "label": "max means of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_mutual_information": {
+      "label": "max mutual information",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_nominal_att_distinct_values": {
+      "label": "max nominal att distinct values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_skewness_of_numeric_atts": {
+      "label": "max skewness of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_standard_dev_of_numeric_atts": {
+      "label": "max standard dev of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/max_attribute_entropy": {
+      "label": "max attribute entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_attribute_entropy": {
+      "label": "mean attribute entropy",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_kurtosis_of_numeric_atts": {
+      "label": "mean kurtosis of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_means_of_numeric_atts": {
+      "label": "mean means of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_mutual_information": {
+      "label": "mean mutual information",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_noise_to_signal_ratio": {
+      "label": "mean noise to signal ratio",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_nominal_att_distinct_values": {
+      "label": "mean nominal att distinct values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_skewness_of_numeric_atts": {
+      "label": "mean skewness of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/mean_standard_dev_of_numeric_atts": {
+      "label": "mean standard dev of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_kurtosis_of_numeric_atts": {
+      "label": "min kurtosis of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_means_of_numeric_atts": {
+      "label": "min means of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_mutual_information": {
+      "label": "min mutual information",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_nominal_att_distinct_values": {
+      "label": "min nominal att distinct values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_skewness_of_numeric_atts": {
+      "label": "min skewness of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/min_standard_dev_of_numeric_atts": {
+      "label": "min standard dev of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/minortity_class_size": {
+      "label": "minortity class size",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_binary_features": {
+      "label": "number of binary features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_classes": {
+      "label": "number of classes",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_features": {
+      "label": "number of features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_instances": {
+      "label": "number of instances",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_instances_with_missing_values": {
+      "label": "number of instances with missing values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_missing_values": {
+      "label": "number of missing values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_numeric_features": {
+      "label": "number of numeric features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/number_of_symbolic_features": {
+      "label": "number of symbolic features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_binary_features": {
+      "label": "Percentage of binary features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_classes": {
+      "label": "Percentage of classes",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_features": {
+      "label": "Percentage of features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_instances": {
+      "label": "Percentage of instances",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_instances_with_missing_values": {
+      "label": "Percentage of instances with missing values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_missing_values": {
+      "label": "Percentage of missing values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_numeric_features": {
+      "label": "Percentage of numeric features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/percentage_of_symbolic_features": {
+      "label": "Percentage of symbolic features",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_kurtosis_of_numeric_atts": {
+      "label": "First Quartile kurtosis of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_means_of_numeric_atts": {
+      "label": "First Quartile means of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_mutual_information": {
+      "label": "First Quartile mutual information",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_nominal_att_distinct_values": {
+      "label": "First Quartile nominal att distinct values",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_skewness_of_numeric_atts": {
+      "label": "First Quartile skewness of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile1_standard_dev_of_numeric_atts": {
+      "label": "First Quartile standard dev of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile2_kurtosis_of_numeric_atts": {
+      "label": "Second Quartile kurtosis of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile2_means_of_numeric_atts": {
+      "label": "Second Quartile means of numeric atts",
+      "type": "skos:Concept"
+    },
+    "http://w3id.org/mlso/vocab/dataset_characteristic/quartile2_mutual_information": {
+      "label": "Second Quartile mutual information",
+      "type": "skos:Concept"
+    }
+  },
+  "properties": {
+    "http://purl.org/dc/terms/bibliographicCitation": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/ScientificWork",
+      "range": null
+    },
+    "http://purl.org/dc/terms/description": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/identifier": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/issued": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/language": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/licence": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/title": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/spar/fabio/abstract": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/spar/fabio/hasArXivId": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://schema.org/codeRepository": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://w3id.org/mlso/hasCacheFormat": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "http://w3id.org/mlso/hasDataLoaderLocation": {
+      "type": "DatatypeProperty",
+      "domain": "http://www.w3.org/ns/mls#Data",
+      "range": "http://www.w3.org/2001/XMLSchema#anyURI"
+    },
+    "http://w3id.org/mlso/hasMD5": {
+      "type": "DatatypeProperty",
+      "domain": "http://www.w3.org/ns/dcat#Distribution",
+      "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "http://w3id.org/mlso/hasNumberOfReferences": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": "http://www.w3.org/2001/XMLSchema#int"
+    },
+    "http://w3id.org/mlso/hasPredictionsLocation": {
+      "type": "DatatypeProperty",
+      "domain": "http://www.w3.org/ns/mls#Run",
+      "range": "http://www.w3.org/2001/XMLSchema#anyURI"
+    },
+    "http://w3id.org/mlso/hasTrainTestSplitIndices": {
+      "type": "DatatypeProperty",
+      "domain": "http://www.w3.org/ns/mls#Task",
+      "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+    },
+    "http://www.w3.org/ns/dcat#downloadURL": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#keyword": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#landingPage": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "https://w3id.org/okn/o/sd#softwareRequirements": {
+      "type": "DatatypeProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://w3id.org/mlso/hasContrastiveTemperature": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/ContrastiveLearning",
+      "range": "http://www.w3.org/2001/XMLSchema#float"
+    },
+    "http://w3id.org/mlso/hasProjectionDimension": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/ContrastiveLearning",
+      "range": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "http://w3id.org/mlso/hasAugmentationStrategy": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/ContrastiveLearning",
+      "range": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "http://w3id.org/mlso/hasFusionOperator": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning",
+      "range": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "http://w3id.org/mlso/hasRetrievalMethod": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/RetrievalAugmentedGeneration",
+      "range": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "http://w3id.org/mlso/hasTopK": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/RetrievalAugmentedGeneration",
+      "range": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "http://w3id.org/mlso/hasChunkSize": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/KnowledgeBase",
+      "range": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "http://w3id.org/mlso/hasToolName": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/ToolUse",
+      "range": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "http://w3id.org/mlso/hasMaxIterations": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/LLMAgent",
+      "range": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "http://w3id.org/mlso/hasLearningStage": {
+      "type": "DatatypeProperty",
+      "domain": "http://w3id.org/mlso/vocab/core/Run",
+      "range": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "http://purl.org/dc/terms/contributor": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/creator": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://purl.org/dc/terms/publisher": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://w3id.org/mlso/hasAlgorithmType": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Algorithm",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasDataCharacteristicType": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#DataCharacteristic",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasDefaultTargetFeature": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/dcat#Distribution",
+      "range": "http://www.w3.org/ns/mls#Feature"
+    },
+    "http://w3id.org/mlso/hasEvaluationMeasureType": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#EvaluationMeasure",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasEvaluationProcedureType": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#EvaluationProcedure",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasFormat": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Data",
+      "range": "http://edamontology.org/format_1950"
+    },
+    "http://w3id.org/mlso/hasIdFeature": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/dcat#Distribution",
+      "range": "http://www.w3.org/ns/mls#Feature"
+    },
+    "http://w3id.org/mlso/hasLearningMethodType": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Algorithm",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasModality": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Data",
+      "range": "http://w3id.org/mlso/DataModality"
+    },
+    "http://w3id.org/mlso/hasRelatedImplementation": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#InformationEntity",
+      "range": "http://www.w3.org/ns/mls#Implementation"
+    },
+    "http://w3id.org/mlso/hasRelatedSoftware": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#InformationEntity",
+      "range": "http://www.w3.org/ns/mls#Software"
+    },
+    "http://w3id.org/mlso/hasScientificReference": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": "http://w3id.org/mlso/ScientificWork"
+    },
+    "http://w3id.org/mlso/hasTaskType": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasType": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasVariant": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Data",
+      "range": "http://www.w3.org/ns/mls#Data"
+    },
+    "http://w3id.org/mlso/ignoresFeature": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/dcat#Distribution",
+      "range": "http://www.w3.org/ns/mls#Feature"
+    },
+    "http://w3id.org/mlso/isVariantOf": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://w3id.org/mlso/relatedToField": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/scientificReferenceOf": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/ScientificWork",
+      "range": null
+    },
+    "http://w3id.org/mlso/trainedOn": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Model",
+      "range": "http://www.w3.org/ns/mls#Data"
+    },
+    "http://www.w3.org/ns/adms#status": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#accessService": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#dataset": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#distribution": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/dcat#servesDataset": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#achieves": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#definedOn": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#defines": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#executes": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#hasHyperParameter": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#hasInput": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#hasOutput": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#hasPart": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#hasQuality": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#implements": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#realizes": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/mls#specifiedBy": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://www.w3.org/ns/prov#atLocation": {
+      "type": "ObjectProperty",
+      "domain": null,
+      "range": null
+    },
+    "http://w3id.org/mlso/basedOnModel": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso#Adapter",
+      "range": "http://www.w3.org/ns/mls#Model"
+    },
+    "http://w3id.org/mlso/distilledFrom": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Algorithm",
+      "range": "http://www.w3.org/ns/mls#Algorithm"
+    },
+    "http://w3id.org/mlso/distillsTo": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Algorithm",
+      "range": "http://www.w3.org/ns/mls#Algorithm"
+    },
+    "http://w3id.org/mlso/wasPretrainedFrom": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Run",
+      "range": "http://www.w3.org/ns/mls#Run"
+    },
+    "http://w3id.org/mlso/producesRepresentation": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Run",
+      "range": "http://www.w3.org/ns/mls#Model"
+    },
+    "http://w3id.org/mlso/usesRepresentation": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#Run",
+      "range": "http://www.w3.org/ns/mls#Model"
+    },
+    "http://w3id.org/mlso/realizedBy": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/2004/02/skos/core#Concept",
+      "range": "http://www.w3.org/ns/mls#Algorithm"
+    },
+    "http://w3id.org/mlso/hasEvaluationProcedure": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#ModelEvaluation",
+      "range": "http://www.w3.org/ns/mls#EvaluationProcedure"
+    },
+    "http://w3id.org/mlso/characterizesDataset": {
+      "type": "ObjectProperty",
+      "domain": "http://www.w3.org/ns/mls#ModelEvaluation",
+      "range": "http://w3id.org/mlso/DatasetCharacteristic"
+    },
+    "http://w3id.org/mlso/computedBy": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/DatasetCharacteristic",
+      "range": "http://www.w3.org/ns/mls#Run"
+    },
+    "http://w3id.org/mlso/hasContrastiveLossType": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/ContrastiveLearning",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasFusionStrategy": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning",
+      "range": "http://w3id.org/mlso/vocab/learning_method/FusionStrategy"
+    },
+    "http://w3id.org/mlso/hasModalityPairing": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning",
+      "range": "http://w3id.org/mlso/vocab/learning_method/ModalityPairing"
+    },
+    "http://w3id.org/mlso/hasImageEncoder": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning",
+      "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+    },
+    "http://w3id.org/mlso/hasTextEncoder": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning",
+      "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+    },
+    "http://w3id.org/mlso/hasEmbeddingModel": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/VectorDatabase",
+      "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+    },
+    "http://w3id.org/mlso/hasAgentStrategy": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/learning_method/LLMAgent",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasPretrainTask": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/core/Run",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    },
+    "http://w3id.org/mlso/hasDownstreamTask": {
+      "type": "ObjectProperty",
+      "domain": "http://w3id.org/mlso/vocab/core/Run",
+      "range": "http://www.w3.org/2004/02/skos/core#Concept"
+    }
+  },
+  "props_by_domain": {
+    "http://w3id.org/mlso/ScientificWork": [
+      {
+        "name": "bibliographicCitation",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "scientificReferenceOf",
+        "type": "ObjectProperty",
+        "range": null
+      }
+    ],
+    "NO_DOMAIN": [
+      {
+        "name": "description",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "identifier",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "issued",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "language",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "licence",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "title",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "abstract",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "hasArXivId",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "codeRepository",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "hasCacheFormat",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+      },
+      {
+        "name": "hasNumberOfReferences",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#int"
+      },
+      {
+        "name": "dcat#downloadURL",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#keyword",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#landingPage",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "sd#softwareRequirements",
+        "type": "DatatypeProperty",
+        "range": null
+      },
+      {
+        "name": "contributor",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "creator",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "publisher",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "hasScientificReference",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/ScientificWork"
+      },
+      {
+        "name": "hasTaskType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "hasType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "isVariantOf",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "relatedToField",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "adms#status",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#accessService",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#dataset",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#distribution",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "dcat#servesDataset",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#achieves",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#definedOn",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#defines",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#executes",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#hasHyperParameter",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#hasInput",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#hasOutput",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#hasPart",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#hasQuality",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#implements",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#realizes",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "mls#specifiedBy",
+        "type": "ObjectProperty",
+        "range": null
+      },
+      {
+        "name": "prov#atLocation",
+        "type": "ObjectProperty",
+        "range": null
+      }
+    ],
+    "http://www.w3.org/ns/mls#Data": [
+      {
+        "name": "hasDataLoaderLocation",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#anyURI"
+      },
+      {
+        "name": "hasFormat",
+        "type": "ObjectProperty",
+        "range": "http://edamontology.org/format_1950"
+      },
+      {
+        "name": "hasModality",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/DataModality"
+      },
+      {
+        "name": "hasVariant",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Data"
+      }
+    ],
+    "http://www.w3.org/ns/dcat#Distribution": [
+      {
+        "name": "hasMD5",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+      },
+      {
+        "name": "hasDefaultTargetFeature",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Feature"
+      },
+      {
+        "name": "hasIdFeature",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Feature"
+      },
+      {
+        "name": "ignoresFeature",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Feature"
+      }
+    ],
+    "http://www.w3.org/ns/mls#Run": [
+      {
+        "name": "hasPredictionsLocation",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#anyURI"
+      },
+      {
+        "name": "wasPretrainedFrom",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Run"
+      },
+      {
+        "name": "producesRepresentation",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Model"
+      },
+      {
+        "name": "usesRepresentation",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Model"
+      }
+    ],
+    "http://www.w3.org/ns/mls#Task": [
+      {
+        "name": "hasTrainTestSplitIndices",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2000/01/rdf-schema#Literal"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/ContrastiveLearning": [
+      {
+        "name": "hasContrastiveTemperature",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#float"
+      },
+      {
+        "name": "hasProjectionDimension",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      {
+        "name": "hasAugmentationStrategy",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#string"
+      },
+      {
+        "name": "hasContrastiveLossType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/MultiModalLearning": [
+      {
+        "name": "hasFusionOperator",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#string"
+      },
+      {
+        "name": "hasFusionStrategy",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/vocab/learning_method/FusionStrategy"
+      },
+      {
+        "name": "hasModalityPairing",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/vocab/learning_method/ModalityPairing"
+      },
+      {
+        "name": "hasImageEncoder",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+      },
+      {
+        "name": "hasTextEncoder",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/RetrievalAugmentedGeneration": [
+      {
+        "name": "hasRetrievalMethod",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#string"
+      },
+      {
+        "name": "hasTopK",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/KnowledgeBase": [
+      {
+        "name": "hasChunkSize",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/ToolUse": [
+      {
+        "name": "hasToolName",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/LLMAgent": [
+      {
+        "name": "hasMaxIterations",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#integer"
+      },
+      {
+        "name": "hasAgentStrategy",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/core/Run": [
+      {
+        "name": "hasLearningStage",
+        "type": "DatatypeProperty",
+        "range": "http://www.w3.org/2001/XMLSchema#string"
+      },
+      {
+        "name": "hasPretrainTask",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "hasDownstreamTask",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://www.w3.org/ns/mls#Algorithm": [
+      {
+        "name": "hasAlgorithmType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "hasLearningMethodType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      },
+      {
+        "name": "distilledFrom",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Algorithm"
+      },
+      {
+        "name": "distillsTo",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Algorithm"
+      }
+    ],
+    "http://www.w3.org/ns/mls#DataCharacteristic": [
+      {
+        "name": "hasDataCharacteristicType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://www.w3.org/ns/mls#EvaluationMeasure": [
+      {
+        "name": "hasEvaluationMeasureType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://www.w3.org/ns/mls#EvaluationProcedure": [
+      {
+        "name": "hasEvaluationProcedureType",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/2004/02/skos/core#Concept"
+      }
+    ],
+    "http://www.w3.org/ns/mls#InformationEntity": [
+      {
+        "name": "hasRelatedImplementation",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Implementation"
+      },
+      {
+        "name": "hasRelatedSoftware",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Software"
+      }
+    ],
+    "http://www.w3.org/ns/mls#Model": [
+      {
+        "name": "trainedOn",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Data"
+      }
+    ],
+    "http://w3id.org/mlso#Adapter": [
+      {
+        "name": "basedOnModel",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Model"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#Concept": [
+      {
+        "name": "realizedBy",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Algorithm"
+      }
+    ],
+    "http://www.w3.org/ns/mls#ModelEvaluation": [
+      {
+        "name": "hasEvaluationProcedure",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#EvaluationProcedure"
+      },
+      {
+        "name": "characterizesDataset",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/DatasetCharacteristic"
+      }
+    ],
+    "http://w3id.org/mlso/DatasetCharacteristic": [
+      {
+        "name": "computedBy",
+        "type": "ObjectProperty",
+        "range": "http://www.w3.org/ns/mls#Run"
+      }
+    ],
+    "http://w3id.org/mlso/vocab/learning_method/VectorDatabase": [
+      {
+        "name": "hasEmbeddingModel",
+        "type": "ObjectProperty",
+        "range": "http://w3id.org/mlso/vocab/core/Algorithm"
+      }
+    ]
+  }
+}

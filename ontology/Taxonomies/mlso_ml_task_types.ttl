@@ -1,4 +1,5 @@
 @prefix : <http://w3id.org/mlso/vocab/ml_task_type/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -10394,4 +10395,55 @@ skos:Collection a owl:Class .
     skos:prefLabel "Object Detection" .
 
 skos:Concept a owl:Class .
+
+#################################################################
+#    MLSO Enhancement: RAG and Agent Concepts (Phase 4)
+#################################################################
+
+###  http://w3id.org/mlso/vocab/ml_task_type/RetrievalAugmentedGeneration
+:RetrievalAugmentedGeneration a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Retrieval-Augmented Generation" ;
+    skos:definition """Retrieval-Augmented Generation (RAG) combines a language model with a retrieval system. The model generates text conditioned on retrieved documents, reducing hallucination and enabling up-to-date knowledge. RAG workflows retrieve relevant documents from a knowledge base and include them in the LLM prompt."@en ;
+    dcterms:source <https://arxiv.org/abs/2005.11401> .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/Agent
+:Agent a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Agent" ;
+    skos:definition """An LLM-based agent uses a language model to decide actions, often using tools, in a loop. Key patterns include ReAct (Reasoning + Acting), Toolformer, and AutoGPT. Agents can interact with external APIs, databases, or tools to accomplish complex tasks."@en ;
+    dcterms:source <https://arxiv.org/abs/2303.17580> .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/Tool
+:Tool a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Tool" ;
+    skos:definition """A callable function or API that an Agent can invoke. Examples include web search, calculator, code interpreter, database query, and custom APIs. Tools extend LLM capabilities by enabling action-taking."@en .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/KnowledgeBase
+:KnowledgeBase a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Knowledge Base" ;
+    skos:definition """A structured or unstructured document store used in RAG systems. May be a vector database (embedding-based similarity search) or traditional BM25-based retrieval. Contains chunked documents indexed for efficient retrieval."@en .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/ReAct
+:ReAct a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "ReAct" ;
+    skos:definition """ReAct (Synergizing Reasoning and Acting) is an agent pattern that combines reasoning traces with task-specific actions. The agent iteratively performs actions, observes results, and reasons about next steps."@en ;
+    dcterms:source <https://arxiv.org/abs/2210.03629> .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/ChainOfThought
+:ChainOfThought a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Chain of Thought" ;
+    skos:definition """Chain of Thought (CoT) is a prompting technique that encourages LLMs to generate intermediate reasoning steps before producing the final answer. Improves performance on complex reasoning tasks."@en ;
+    dcterms:source <https://arxiv.org/abs/2201.11903> .
+
+###  http://w3id.org/mlso/vocab/ml_task_type/ToolUse
+:ToolUse a owl:NamedIndividual ,
+        skos:Concept ;
+    skos:prefLabel "Tool Use" ;
+    skos:definition """A paradigm where LLMs learn to use external tools and APIs to accomplish tasks. Differs from traditional tool use by learning tool selection from demonstrations."@en ;
+    dcterms:source <https://arxiv.org/abs/2305.16291> .
 
