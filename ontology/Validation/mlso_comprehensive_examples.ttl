@@ -1,0 +1,181 @@
+@prefix algo: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix ex: <http://example.org/mlso/> .
+@prefix lm: <http://w3id.org/mlso/vocab/learning_method/> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:invalid_agent_iter a lm:LLMAgent ;
+    mlso:hasAgentStrategy lm:ReAct ;
+    mlso:hasMaxIterations 5000 .
+
+ex:invalid_distill_temp a algo:KnowledgeDistillation ;
+    mlso:hasDistillationTemperature "25.0"^^xsd:float ;
+    mlso:hasStudentModel ex:support_algo ;
+    mlso:hasTeacherModel ex:support_algo .
+
+ex:invalid_lifecycle a mls:Run ;
+    mlso:hasLifecycleStage "running" .
+
+ex:invalid_lora_alpha_neg a algo:Adapter ;
+    mlso:hasBaseModel ex:support_model ;
+    mlso:hasLoraAlpha -5 ;
+    mlso:hasLoraRank 16 .
+
+ex:invalid_lora_rank a algo:Adapter ;
+    mlso:hasBaseModel ex:support_model ;
+    mlso:hasLoraAlpha 30 ;
+    mlso:hasLoraRank 15 .
+
+ex:invalid_rag_method a lm:RetrievalAugmentedGeneration ;
+    mlso:hasRetrievalMethod "elasticsearch" ;
+    mlso:hasTopK 5 .
+
+ex:invalid_rag_topk a lm:RetrievalAugmentedGeneration ;
+    mlso:hasRetrievalMethod "dense" ;
+    mlso:hasTopK 200 .
+
+ex:invalid_ratio_overflow a algo:Adapter ;
+    mlso:hasBaseModel ex:support_model ;
+    mlso:hasLoraAlpha 32 ;
+    mlso:hasLoraRank 16 ;
+    mlso:hasTrainableParameterRatio "1.5"^^xsd:float .
+
+ex:invalid_rowcount a mls:Dataset ;
+    mlso:hasRowCount -1 .
+
+ex:invalid_ssl_stage a mls:Run ;
+    mlso:hasLearningStage "pretraining" .
+
+ex:valid_agent a lm:LLMAgent ;
+    mlso:hasAgentStrategy lm:ReAct ;
+    mlso:hasMaxIterations 50 .
+
+ex:valid_algorithm a mls:Algorithm ;
+    mlso:hasEstimatorClass "transformers.BertForSequenceClassification" ;
+    mlso:hasEstimatorName "BERTClassifier" ;
+    mlso:hasParadigm "Supervised" ;
+    mlso:hasRole "encoder" .
+
+ex:valid_contrastive a lm:ContrastiveLearning ;
+    mlso:hasAugmentationStrategy "random_crop,color_jitter" ;
+    mlso:hasContrastiveLossType lm:NTXentLoss ;
+    mlso:hasContrastiveTemperature "0.07"^^xsd:float ;
+    mlso:hasProjectionDimension 128 .
+
+ex:valid_dataset a mls:Dataset ;
+    mlso:hasColorChannels 1 ;
+    mlso:hasDatasetSource "kaggle" ;
+    mlso:hasFeatureCount 784 ;
+    mlso:hasImageHeight 28 ;
+    mlso:hasImageWidth 28 ;
+    mlso:hasRowCount 50000 ;
+    mlso:hasTargetFeature "label" .
+
+ex:valid_distillation a algo:KnowledgeDistillation ;
+    mlso:distilledFrom ex:support_algo ;
+    mlso:hasDistillationAlpha "0.7"^^xsd:float ;
+    mlso:hasDistillationLoss algo:KL-divergence-distillation ;
+    mlso:hasDistillationTemperature "4.0"^^xsd:float ;
+    mlso:hasStudentModel ex:support_algo ;
+    mlso:hasTeacherModel ex:support_algo .
+
+ex:valid_kb a lm:KnowledgeBase ;
+    mlso:hasChunkSize 512 .
+
+ex:valid_lora_adapter a algo:Adapter ;
+    mlso:basedOnModel ex:support_model ;
+    mlso:hasAdapterType algo:LoRA ;
+    mlso:hasBaseModel ex:support_model ;
+    mlso:hasLoraAlpha 32 ;
+    mlso:hasLoraDropout "0.05"^^xsd:float ;
+    mlso:hasLoraRank 16 ;
+    mlso:hasTargetModules "q_proj,v_proj" ;
+    mlso:hasTrainableParameterRatio "0.012"^^xsd:float .
+
+ex:valid_model a mls:Model ;
+    mlso:hasFineTuningMethod "lora" .
+
+ex:valid_modeleval a mls:ModelEvaluation ;
+    mlso:characterizesDataset mlso:DatasetCharacteristic ;
+    mlso:hasEvaluationProcedure ex:support_procedure .
+
+ex:valid_multimodal a lm:MultiModalLearning ;
+    mlso:hasFusionOperator "cosine_similarity" ;
+    mlso:hasFusionStrategy lm:late_fusion ;
+    mlso:hasImageEncoder ex:support_algo ;
+    mlso:hasModalityPairing lm:ImageTextPairing ;
+    mlso:hasTextEncoder ex:support_algo .
+
+ex:valid_nlp_dataset a mls:Data ;
+    mlso:hasMaxSequenceLength 512 ;
+    mlso:hasVocabularySize 30000 .
+
+ex:valid_rag a lm:RetrievalAugmentedGeneration ;
+    mlso:hasRetrievalMethod "dense" ;
+    mlso:hasTopK 5 .
+
+ex:valid_run a mls:Run ;
+    mlso:hasDataset ex:support_dataset ;
+    mlso:hasDownstreamTask <http://w3id.org/mlso/vocab/ml_task_type/Regression> ;
+    mlso:hasEntryPoint "train.py" ;
+    mlso:hasLearningStage "pretext" ;
+    mlso:hasLifecycleStage "active" ;
+    mlso:hasParentRun ex:support_run ;
+    mlso:hasPretrainRun ex:support_run ;
+    mlso:hasPretrainTask lm:RotationPrediction ;
+    mlso:hasSourceGitCommit "a3f7c9d" ;
+    mlso:producesRepresentation ex:support_model ;
+    mlso:usesRepresentation ex:support_model ;
+    mlso:wasPretrainedFrom ex:support_run .
+
+ex:valid_software a mls:Software ;
+    mlso:hasFramework "pytorch" .
+
+ex:valid_timeseries_dataset a mls:Data ;
+    mlso:hasForecastingHorizon 24 ;
+    mlso:hasFrequency "H" ;
+    mlso:hasLookbackWindow 168 ;
+    mlso:hasSeasonality "24" .
+
+ex:valid_tooluse a lm:ToolUse ;
+    mlso:hasToolName "wikipedia_search" .
+
+ex:valid_vectordb a lm:VectorDatabase ;
+    mlso:hasEmbeddingModel ex:support_algo .
+
+ex:support_dataset a mls:Dataset ;
+    rdfs:label "cifar10 (supporting entity)" .
+
+ex:support_procedure a mls:EvaluationProcedure ;
+    rdfs:label "cross-validation (supporting entity)" .
+
+lm:ImageTextPairing a lm:ModalityPairing .
+
+lm:NTXentLoss a skos:Concept .
+
+lm:RotationPrediction a skos:Concept .
+
+lm:late_fusion a lm:FusionStrategy .
+
+algo:KL-divergence-distillation a skos:Concept .
+
+algo:LoRA a skos:Concept .
+
+<http://w3id.org/mlso/vocab/ml_task_type/Regression> a skos:Concept .
+
+mlso:DatasetCharacteristic a mlso:DatasetCharacteristic .
+
+lm:ReAct a skos:Concept .
+
+ex:support_run a mls:Run ;
+    rdfs:label "pretrain-run-001 (supporting entity)" .
+
+ex:support_model a mls:Model ;
+    rdfs:label "Llama2-7B (supporting entity)" .
+
+ex:support_algo a mls:Algorithm ;
+    rdfs:label "ResNet50 (supporting entity)" .
+

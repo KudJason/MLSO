@@ -1,0 +1,571 @@
+@prefix algo: <http://w3id.org/mlso/vocab/ml_algorithm/> .
+@prefix lm: <http://w3id.org/mlso/vocab/learning_method/> .
+@prefix mls: <http://www.w3.org/ns/mls#> .
+@prefix mlso: <http://w3id.org/mlso/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mlso:algo_AdapterShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for algo:Adapter" ;
+    sh:property <_:algo_Adapter_basedOnModel>,
+        <_:algo_Adapter_hasAdapterType>,
+        <_:algo_Adapter_hasBaseModel>,
+        <_:algo_Adapter_hasLoraAlpha>,
+        <_:algo_Adapter_hasLoraDropout>,
+        <_:algo_Adapter_hasLoraRank>,
+        <_:algo_Adapter_hasTargetModules>,
+        <_:algo_Adapter_hasTrainableParameterRatio> ;
+    sh:targetClass algo:Adapter .
+
+mlso:algo_KnowledgeDistillationShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for algo:KnowledgeDistillation" ;
+    sh:property <_:algo_KnowledgeDistillation_hasDistillationAlpha>,
+        <_:algo_KnowledgeDistillation_hasDistillationLoss>,
+        <_:algo_KnowledgeDistillation_hasDistillationTemperature>,
+        <_:algo_KnowledgeDistillation_hasStudentModel>,
+        <_:algo_KnowledgeDistillation_hasTeacherModel> ;
+    sh:targetClass algo:KnowledgeDistillation .
+
+mlso:lm_ContrastiveLearningShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:ContrastiveLearning" ;
+    sh:property <_:lm_ContrastiveLearning_hasAugmentationStrategy>,
+        <_:lm_ContrastiveLearning_hasContrastiveLossType>,
+        <_:lm_ContrastiveLearning_hasContrastiveTemperature>,
+        <_:lm_ContrastiveLearning_hasProjectionDimension> ;
+    sh:targetClass lm:ContrastiveLearning .
+
+mlso:lm_KnowledgeBaseShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:KnowledgeBase" ;
+    sh:property <_:lm_KnowledgeBase_hasChunkSize> ;
+    sh:targetClass lm:KnowledgeBase .
+
+mlso:lm_LLMAgentShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:LLMAgent" ;
+    sh:property <_:lm_LLMAgent_hasAgentStrategy>,
+        <_:lm_LLMAgent_hasMaxIterations> ;
+    sh:targetClass lm:LLMAgent .
+
+mlso:lm_MultiModalLearningShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:MultiModalLearning" ;
+    sh:property <_:lm_MultiModalLearning_hasFusionOperator>,
+        <_:lm_MultiModalLearning_hasFusionStrategy>,
+        <_:lm_MultiModalLearning_hasImageEncoder>,
+        <_:lm_MultiModalLearning_hasModalityPairing>,
+        <_:lm_MultiModalLearning_hasTextEncoder> ;
+    sh:targetClass lm:MultiModalLearning .
+
+mlso:lm_RetrievalAugmentedGenerationShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:RetrievalAugmentedGeneration" ;
+    sh:property <_:lm_RetrievalAugmentedGeneration_hasRetrievalMethod>,
+        <_:lm_RetrievalAugmentedGeneration_hasTopK> ;
+    sh:targetClass lm:RetrievalAugmentedGeneration .
+
+mlso:lm_ToolUseShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:ToolUse" ;
+    sh:property <_:lm_ToolUse_hasToolName> ;
+    sh:targetClass lm:ToolUse .
+
+mlso:lm_VectorDatabaseShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for lm:VectorDatabase" ;
+    sh:property <_:lm_VectorDatabase_hasEmbeddingModel> ;
+    sh:targetClass lm:VectorDatabase .
+
+mlso:mls_AlgorithmShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Algorithm" ;
+    sh:property <_:mls_Algorithm_distilledFrom>,
+        <_:mls_Algorithm_distillsTo>,
+        <_:mls_Algorithm_hasEstimatorClass>,
+        <_:mls_Algorithm_hasEstimatorName>,
+        <_:mls_Algorithm_hasParadigm>,
+        <_:mls_Algorithm_hasRole> ;
+    sh:targetClass mls:Algorithm .
+
+mlso:mls_DataShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Data" ;
+    sh:property <_:mls_Data_hasColorChannels>,
+        <_:mls_Data_hasForecastingHorizon>,
+        <_:mls_Data_hasFrequency>,
+        <_:mls_Data_hasImageHeight>,
+        <_:mls_Data_hasImageSource>,
+        <_:mls_Data_hasImageWidth>,
+        <_:mls_Data_hasLookbackWindow>,
+        <_:mls_Data_hasMaxSequenceLength>,
+        <_:mls_Data_hasSeasonality>,
+        <_:mls_Data_hasTextSource>,
+        <_:mls_Data_hasVocabularySize> ;
+    sh:targetClass mls:Data .
+
+mlso:mls_DatasetShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Dataset" ;
+    sh:property <_:mls_Dataset_hasDatasetSource>,
+        <_:mls_Dataset_hasFeatureCount>,
+        <_:mls_Dataset_hasRowCount>,
+        <_:mls_Dataset_hasTargetFeature> ;
+    sh:targetClass mls:Dataset .
+
+mlso:mls_ModelEvaluationShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:ModelEvaluation" ;
+    sh:property <_:mls_ModelEvaluation_characterizesDataset>,
+        <_:mls_ModelEvaluation_hasEvaluationProcedure> ;
+    sh:targetClass mls:ModelEvaluation .
+
+mlso:mls_ModelShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Model" ;
+    sh:property <_:mls_Model_hasFineTuningMethod> ;
+    sh:targetClass mls:Model .
+
+mlso:mls_RunShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Run" ;
+    sh:property <_:mls_Run_hasDataset>,
+        <_:mls_Run_hasDownstreamTask>,
+        <_:mls_Run_hasEntryPoint>,
+        <_:mls_Run_hasLearningStage>,
+        <_:mls_Run_hasLifecycleStage>,
+        <_:mls_Run_hasParentRun>,
+        <_:mls_Run_hasPretrainRun>,
+        <_:mls_Run_hasPretrainTask>,
+        <_:mls_Run_hasSourceGitCommit>,
+        <_:mls_Run_producesRepresentation>,
+        <_:mls_Run_usesRepresentation>,
+        <_:mls_Run_wasPretrainedFrom> ;
+    sh:targetClass mls:Run .
+
+mlso:mls_SoftwareShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mls:Software" ;
+    sh:property <_:mls_Software_hasFramework> ;
+    sh:targetClass mls:Software .
+
+mlso:mlso_DatasetCharacteristicShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for mlso:DatasetCharacteristic" ;
+    sh:property <_:mlso_DatasetCharacteristic_computedBy> ;
+    sh:targetClass mlso:DatasetCharacteristic .
+
+mlso:skos_ConceptShape a sh:NodeShape ;
+    rdfs:label "SHACL Shape for skos:Concept" ;
+    sh:property <_:skos_Concept_realizedBy> ;
+    sh:targetClass skos:Concept .
+
+<_:algo_Adapter_basedOnModel> sh:class mls:Model ;
+    sh:path mlso:basedOnModel .
+
+<_:algo_Adapter_hasAdapterType> sh:class skos:Concept ;
+    sh:path mlso:hasAdapterType .
+
+<_:algo_Adapter_hasBaseModel> sh:class mls:Model ;
+    sh:path mlso:hasBaseModel .
+
+<_:algo_Adapter_hasLoraAlpha> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasLoraAlpha .
+
+<_:algo_Adapter_hasLoraDropout> sh:datatype xsd:float ;
+    sh:maxInclusive 1e+00 ;
+    sh:minInclusive 0e+00 ;
+    sh:path mlso:hasLoraDropout .
+
+<_:algo_Adapter_hasLoraRank> sh:datatype xsd:integer ;
+    sh:in <_:inList_algo_Adapter_hasLoraRank_0> ;
+    sh:path mlso:hasLoraRank .
+
+<_:algo_Adapter_hasTargetModules> sh:datatype xsd:string ;
+    sh:path mlso:hasTargetModules .
+
+<_:algo_Adapter_hasTrainableParameterRatio> sh:datatype xsd:float ;
+    sh:maxInclusive 1e+00 ;
+    sh:minInclusive 0e+00 ;
+    sh:path mlso:hasTrainableParameterRatio .
+
+<_:algo_KnowledgeDistillation_hasDistillationAlpha> sh:datatype xsd:float ;
+    sh:maxInclusive 1e+00 ;
+    sh:minInclusive 0e+00 ;
+    sh:path mlso:hasDistillationAlpha .
+
+<_:algo_KnowledgeDistillation_hasDistillationLoss> sh:class skos:Concept ;
+    sh:path mlso:hasDistillationLoss .
+
+<_:algo_KnowledgeDistillation_hasDistillationTemperature> sh:datatype xsd:float ;
+    sh:maxInclusive 2e+01 ;
+    sh:minInclusive 1e+00 ;
+    sh:path mlso:hasDistillationTemperature .
+
+<_:algo_KnowledgeDistillation_hasStudentModel> sh:class mls:Algorithm ;
+    sh:path mlso:hasStudentModel .
+
+<_:algo_KnowledgeDistillation_hasTeacherModel> sh:class mls:Algorithm ;
+    sh:path mlso:hasTeacherModel .
+
+<_:inList_algo_Adapter_hasLoraRank_0> rdf:first 4 ;
+    rdf:rest <_:inList_algo_Adapter_hasLoraRank_1> .
+
+<_:inList_algo_Adapter_hasLoraRank_1> rdf:first 8 ;
+    rdf:rest <_:inList_algo_Adapter_hasLoraRank_2> .
+
+<_:inList_algo_Adapter_hasLoraRank_2> rdf:first 16 ;
+    rdf:rest <_:inList_algo_Adapter_hasLoraRank_3> .
+
+<_:inList_algo_Adapter_hasLoraRank_3> rdf:first 32 ;
+    rdf:rest <_:inList_algo_Adapter_hasLoraRank_4> .
+
+<_:inList_algo_Adapter_hasLoraRank_4> rdf:first 64 ;
+    rdf:rest <_:inList_algo_Adapter_hasLoraRank_5> .
+
+<_:inList_algo_Adapter_hasLoraRank_5> rdf:first 128 ;
+    rdf:rest () .
+
+<_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_0> rdf:first "dense" ;
+    rdf:rest <_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_1> .
+
+<_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_1> rdf:first "sparse" ;
+    rdf:rest <_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_2> .
+
+<_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_2> rdf:first "hybrid" ;
+    rdf:rest <_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_3> .
+
+<_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_3> rdf:first "bm25" ;
+    rdf:rest () .
+
+<_:inList_mls_Algorithm_hasParadigm_0> rdf:first "Supervised" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_1> .
+
+<_:inList_mls_Algorithm_hasParadigm_1> rdf:first "Self-Supervised" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_2> .
+
+<_:inList_mls_Algorithm_hasParadigm_10> rdf:first "Contrastive Learning" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_11> .
+
+<_:inList_mls_Algorithm_hasParadigm_11> rdf:first "Object Detection" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_12> .
+
+<_:inList_mls_Algorithm_hasParadigm_12> rdf:first "Vision Transformer" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_13> .
+
+<_:inList_mls_Algorithm_hasParadigm_13> rdf:first "Vision-Language Alignment" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_14> .
+
+<_:inList_mls_Algorithm_hasParadigm_14> rdf:first "Parameter-Efficient Fine-Tuning" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_15> .
+
+<_:inList_mls_Algorithm_hasParadigm_15> rdf:first "Late Fusion" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_16> .
+
+<_:inList_mls_Algorithm_hasParadigm_16> rdf:first "Generative Diffusion" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_17> .
+
+<_:inList_mls_Algorithm_hasParadigm_17> rdf:first "Generative VAE" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_18> .
+
+<_:inList_mls_Algorithm_hasParadigm_18> rdf:first "Neural Forecasting" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_19> .
+
+<_:inList_mls_Algorithm_hasParadigm_19> rdf:first "Gradient Boosting" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_20> .
+
+<_:inList_mls_Algorithm_hasParadigm_2> rdf:first "Unsupervised" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_3> .
+
+<_:inList_mls_Algorithm_hasParadigm_20> rdf:first "Statistical" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_21> .
+
+<_:inList_mls_Algorithm_hasParadigm_21> rdf:first "Time Series Forecasting" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_22> .
+
+<_:inList_mls_Algorithm_hasParadigm_22> rdf:first "Multi-Modal Fusion" ;
+    rdf:rest () .
+
+<_:inList_mls_Algorithm_hasParadigm_3> rdf:first "Semi-Supervised" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_4> .
+
+<_:inList_mls_Algorithm_hasParadigm_4> rdf:first "Reinforcement" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_5> .
+
+<_:inList_mls_Algorithm_hasParadigm_5> rdf:first "Transfer Learning" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_6> .
+
+<_:inList_mls_Algorithm_hasParadigm_6> rdf:first "Supervised Classification" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_7> .
+
+<_:inList_mls_Algorithm_hasParadigm_7> rdf:first "Self-Supervised Learning" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_8> .
+
+<_:inList_mls_Algorithm_hasParadigm_8> rdf:first "Knowledge Distillation" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_9> .
+
+<_:inList_mls_Algorithm_hasParadigm_9> rdf:first "Contrastive Embedding" ;
+    rdf:rest <_:inList_mls_Algorithm_hasParadigm_10> .
+
+<_:inList_mls_Algorithm_hasRole_0> rdf:first "student" ;
+    rdf:rest <_:inList_mls_Algorithm_hasRole_1> .
+
+<_:inList_mls_Algorithm_hasRole_1> rdf:first "teacher" ;
+    rdf:rest <_:inList_mls_Algorithm_hasRole_2> .
+
+<_:inList_mls_Algorithm_hasRole_2> rdf:first "encoder" ;
+    rdf:rest <_:inList_mls_Algorithm_hasRole_3> .
+
+<_:inList_mls_Algorithm_hasRole_3> rdf:first "decoder" ;
+    rdf:rest <_:inList_mls_Algorithm_hasRole_4> .
+
+<_:inList_mls_Algorithm_hasRole_4> rdf:first "generator" ;
+    rdf:rest <_:inList_mls_Algorithm_hasRole_5> .
+
+<_:inList_mls_Algorithm_hasRole_5> rdf:first "discriminator" ;
+    rdf:rest () .
+
+<_:inList_mls_Data_hasColorChannels_0> rdf:first 1 ;
+    rdf:rest <_:inList_mls_Data_hasColorChannels_1> .
+
+<_:inList_mls_Data_hasColorChannels_1> rdf:first 3 ;
+    rdf:rest <_:inList_mls_Data_hasColorChannels_2> .
+
+<_:inList_mls_Data_hasColorChannels_2> rdf:first 4 ;
+    rdf:rest () .
+
+<_:inList_mls_Data_hasFrequency_0> rdf:first "D" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_1> .
+
+<_:inList_mls_Data_hasFrequency_1> rdf:first "H" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_2> .
+
+<_:inList_mls_Data_hasFrequency_2> rdf:first "T" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_3> .
+
+<_:inList_mls_Data_hasFrequency_3> rdf:first "min" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_4> .
+
+<_:inList_mls_Data_hasFrequency_4> rdf:first "S" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_5> .
+
+<_:inList_mls_Data_hasFrequency_5> rdf:first "W" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_6> .
+
+<_:inList_mls_Data_hasFrequency_6> rdf:first "M" ;
+    rdf:rest <_:inList_mls_Data_hasFrequency_7> .
+
+<_:inList_mls_Data_hasFrequency_7> rdf:first "Y" ;
+    rdf:rest () .
+
+<_:inList_mls_Model_hasFineTuningMethod_0> rdf:first "lora" ;
+    rdf:rest <_:inList_mls_Model_hasFineTuningMethod_1> .
+
+<_:inList_mls_Model_hasFineTuningMethod_1> rdf:first "qlora" ;
+    rdf:rest <_:inList_mls_Model_hasFineTuningMethod_2> .
+
+<_:inList_mls_Model_hasFineTuningMethod_2> rdf:first "full-parameter" ;
+    rdf:rest <_:inList_mls_Model_hasFineTuningMethod_3> .
+
+<_:inList_mls_Model_hasFineTuningMethod_3> rdf:first "freeze" ;
+    rdf:rest <_:inList_mls_Model_hasFineTuningMethod_4> .
+
+<_:inList_mls_Model_hasFineTuningMethod_4> rdf:first "adalora" ;
+    rdf:rest <_:inList_mls_Model_hasFineTuningMethod_5> .
+
+<_:inList_mls_Model_hasFineTuningMethod_5> rdf:first "prefix-tuning" ;
+    rdf:rest () .
+
+<_:inList_mls_Run_hasLearningStage_0> rdf:first "pretext" ;
+    rdf:rest <_:inList_mls_Run_hasLearningStage_1> .
+
+<_:inList_mls_Run_hasLearningStage_1> rdf:first "downstream" ;
+    rdf:rest () .
+
+<_:inList_mls_Run_hasLifecycleStage_0> rdf:first "active" ;
+    rdf:rest <_:inList_mls_Run_hasLifecycleStage_1> .
+
+<_:inList_mls_Run_hasLifecycleStage_1> rdf:first "deleted" ;
+    rdf:rest <_:inList_mls_Run_hasLifecycleStage_2> .
+
+<_:inList_mls_Run_hasLifecycleStage_2> rdf:first "restored" ;
+    rdf:rest () .
+
+<_:lm_ContrastiveLearning_hasAugmentationStrategy> sh:datatype xsd:string ;
+    sh:path mlso:hasAugmentationStrategy .
+
+<_:lm_ContrastiveLearning_hasContrastiveLossType> sh:class skos:Concept ;
+    sh:path mlso:hasContrastiveLossType .
+
+<_:lm_ContrastiveLearning_hasContrastiveTemperature> sh:datatype xsd:float ;
+    sh:maxInclusive 1e+00 ;
+    sh:minInclusive 1e-02 ;
+    sh:path mlso:hasContrastiveTemperature .
+
+<_:lm_ContrastiveLearning_hasProjectionDimension> sh:datatype xsd:integer ;
+    sh:minInclusive 8 ;
+    sh:path mlso:hasProjectionDimension .
+
+<_:lm_KnowledgeBase_hasChunkSize> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasChunkSize .
+
+<_:lm_LLMAgent_hasAgentStrategy> sh:class skos:Concept ;
+    sh:path mlso:hasAgentStrategy .
+
+<_:lm_LLMAgent_hasMaxIterations> sh:datatype xsd:integer ;
+    sh:maxInclusive 1000 ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasMaxIterations .
+
+<_:lm_MultiModalLearning_hasFusionOperator> sh:datatype xsd:string ;
+    sh:path mlso:hasFusionOperator .
+
+<_:lm_MultiModalLearning_hasFusionStrategy> sh:class lm:FusionStrategy ;
+    sh:path mlso:hasFusionStrategy .
+
+<_:lm_MultiModalLearning_hasImageEncoder> sh:class mls:Algorithm ;
+    sh:path mlso:hasImageEncoder .
+
+<_:lm_MultiModalLearning_hasModalityPairing> sh:class lm:ModalityPairing ;
+    sh:path mlso:hasModalityPairing .
+
+<_:lm_MultiModalLearning_hasTextEncoder> sh:class mls:Algorithm ;
+    sh:path mlso:hasTextEncoder .
+
+<_:lm_RetrievalAugmentedGeneration_hasRetrievalMethod> sh:datatype xsd:string ;
+    sh:in <_:inList_lm_RetrievalAugmentedGeneration_hasRetrievalMethod_0> ;
+    sh:path mlso:hasRetrievalMethod .
+
+<_:lm_RetrievalAugmentedGeneration_hasTopK> sh:datatype xsd:integer ;
+    sh:maxInclusive 100 ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasTopK .
+
+<_:lm_ToolUse_hasToolName> sh:datatype xsd:string ;
+    sh:path mlso:hasToolName .
+
+<_:lm_VectorDatabase_hasEmbeddingModel> sh:class mls:Algorithm ;
+    sh:path mlso:hasEmbeddingModel .
+
+<_:mls_Algorithm_distilledFrom> sh:class mls:Algorithm ;
+    sh:path mlso:distilledFrom .
+
+<_:mls_Algorithm_distillsTo> sh:class mls:Algorithm ;
+    sh:path mlso:distillsTo .
+
+<_:mls_Algorithm_hasEstimatorClass> sh:datatype xsd:string ;
+    sh:path mlso:hasEstimatorClass .
+
+<_:mls_Algorithm_hasEstimatorName> sh:datatype xsd:string ;
+    sh:path mlso:hasEstimatorName .
+
+<_:mls_Algorithm_hasParadigm> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Algorithm_hasParadigm_0> ;
+    sh:path mlso:hasParadigm .
+
+<_:mls_Algorithm_hasRole> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Algorithm_hasRole_0> ;
+    sh:path mlso:hasRole .
+
+<_:mls_Data_hasColorChannels> sh:datatype xsd:integer ;
+    sh:in <_:inList_mls_Data_hasColorChannels_0> ;
+    sh:path mlso:hasColorChannels .
+
+<_:mls_Data_hasForecastingHorizon> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasForecastingHorizon .
+
+<_:mls_Data_hasFrequency> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Data_hasFrequency_0> ;
+    sh:path mlso:hasFrequency .
+
+<_:mls_Data_hasImageHeight> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasImageHeight .
+
+<_:mls_Data_hasImageSource> sh:class mls:Dataset ;
+    sh:path mlso:hasImageSource .
+
+<_:mls_Data_hasImageWidth> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasImageWidth .
+
+<_:mls_Data_hasLookbackWindow> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasLookbackWindow .
+
+<_:mls_Data_hasMaxSequenceLength> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasMaxSequenceLength .
+
+<_:mls_Data_hasSeasonality> sh:datatype xsd:string ;
+    sh:path mlso:hasSeasonality .
+
+<_:mls_Data_hasTextSource> sh:class mls:Dataset ;
+    sh:path mlso:hasTextSource .
+
+<_:mls_Data_hasVocabularySize> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasVocabularySize .
+
+<_:mls_Dataset_hasDatasetSource> sh:datatype xsd:string ;
+    sh:path mlso:hasDatasetSource .
+
+<_:mls_Dataset_hasFeatureCount> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasFeatureCount .
+
+<_:mls_Dataset_hasRowCount> sh:datatype xsd:integer ;
+    sh:minInclusive 1 ;
+    sh:path mlso:hasRowCount .
+
+<_:mls_Dataset_hasTargetFeature> sh:datatype xsd:string ;
+    sh:path mlso:hasTargetFeature .
+
+<_:mls_ModelEvaluation_characterizesDataset> sh:class mlso:DatasetCharacteristic ;
+    sh:path mlso:characterizesDataset .
+
+<_:mls_ModelEvaluation_hasEvaluationProcedure> sh:class mls:EvaluationProcedure ;
+    sh:path mlso:hasEvaluationProcedure .
+
+<_:mls_Model_hasFineTuningMethod> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Model_hasFineTuningMethod_0> ;
+    sh:path mlso:hasFineTuningMethod .
+
+<_:mls_Run_hasDataset> sh:class mls:Dataset ;
+    sh:path mlso:hasDataset .
+
+<_:mls_Run_hasDownstreamTask> sh:class skos:Concept ;
+    sh:path mlso:hasDownstreamTask .
+
+<_:mls_Run_hasEntryPoint> sh:datatype xsd:string ;
+    sh:path mlso:hasEntryPoint .
+
+<_:mls_Run_hasLearningStage> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Run_hasLearningStage_0> ;
+    sh:path mlso:hasLearningStage .
+
+<_:mls_Run_hasLifecycleStage> sh:datatype xsd:string ;
+    sh:in <_:inList_mls_Run_hasLifecycleStage_0> ;
+    sh:path mlso:hasLifecycleStage .
+
+<_:mls_Run_hasParentRun> sh:class mls:Run ;
+    sh:path mlso:hasParentRun .
+
+<_:mls_Run_hasPretrainRun> sh:class mls:Run ;
+    sh:path mlso:hasPretrainRun .
+
+<_:mls_Run_hasPretrainTask> sh:class skos:Concept ;
+    sh:path mlso:hasPretrainTask .
+
+<_:mls_Run_hasSourceGitCommit> sh:datatype xsd:string ;
+    sh:path mlso:hasSourceGitCommit .
+
+<_:mls_Run_producesRepresentation> sh:class mls:Model ;
+    sh:path mlso:producesRepresentation .
+
+<_:mls_Run_usesRepresentation> sh:class mls:Model ;
+    sh:path mlso:usesRepresentation .
+
+<_:mls_Run_wasPretrainedFrom> sh:class mls:Run ;
+    sh:path mlso:wasPretrainedFrom .
+
+<_:mls_Software_hasFramework> sh:datatype xsd:string ;
+    sh:path mlso:hasFramework .
+
+<_:mlso_DatasetCharacteristic_computedBy> sh:class mls:Run ;
+    sh:path mlso:computedBy .
+
+<_:skos_Concept_realizedBy> sh:class mls:Algorithm ;
+    sh:path mlso:realizedBy .
+

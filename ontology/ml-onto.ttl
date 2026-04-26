@@ -21,6 +21,9 @@
 
 <http://w3id.org/mlso> rdf:type owl:Ontology ;
                         owl:imports <https://raw.githubusercontent.com/ML-Schema/core/master/MLSchema.ttl> ;
+                        owl:imports <http://w3id.org/mlso/vocab/algorithm> ;
+                        owl:imports <http://w3id.org/mlso/vocab/learning_method> ;
+                        owl:imports <http://w3id.org/mlso/vocab/evaluation_measure> ;
                         dcterms:abstract "An ontology for describing machine learning datasets, tasks, pipelines, experiments, software and publications. The ontology extends ML-Schema, DCAT, FaBiO and SDO."@en ;
                         dcterms:created "December 7th, 2023"@en ;
                         dcterms:creator "Anastasia Dimou"@en ,
@@ -578,6 +581,225 @@ mlso:hasTrainTestSplitIndices rdf:type owl:DatatypeProperty ;
                               dcterms:description "A relation between a machine learning task and the dataset split it uses on the dataset that it is defined on." ;
                               rdfs:comment "A relation between a machine learning task and the dataset split it uses on the dataset that it is defined on." ;
                               rdfs:label "has train test split indices" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : Image Dataset Properties
+#################################################################
+
+###  http://w3id.org/mlso/hasImageWidth
+mlso:hasImageWidth rdf:type owl:DatatypeProperty ;
+                    rdfs:domain mls:Data ;
+                    rdfs:range xsd:int ;
+                    dcterms:description "The width of images in the dataset in pixels." ;
+                    rdfs:label "has image width" .
+
+###  http://w3id.org/mlso/hasImageHeight
+mlso:hasImageHeight rdf:type owl:DatatypeProperty ;
+                     rdfs:domain mls:Data ;
+                     rdfs:range xsd:int ;
+                     dcterms:description "The height of images in the dataset in pixels." ;
+                     rdfs:label "has image height" .
+
+###  http://w3id.org/mlso/hasColorChannels
+mlso:hasColorChannels rdf:type owl:DatatypeProperty ;
+                      rdfs:domain mls:Data ;
+                      rdfs:range xsd:int ;
+                      dcterms:description "The number of color channels in images (e.g., 3 for RGB, 1 for grayscale)." ;
+                      rdfs:label "has color channels" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : Time-Series Dataset Properties
+#################################################################
+
+###  http://w3id.org/mlso/hasForecastingHorizon
+mlso:hasForecastingHorizon rdf:type owl:DatatypeProperty ;
+                            rdfs:domain mls:Data ;
+                            rdfs:range xsd:int ;
+                            dcterms:description "The number of periods into the future that the model forecasts." ;
+                            rdfs:label "has forecasting horizon" .
+
+###  http://w3id.org/mlso/hasLookbackWindow
+mlso:hasLookbackWindow rdf:type owl:DatatypeProperty ;
+                        rdfs:domain mls:Data ;
+                        rdfs:range xsd:int ;
+                        dcterms:description "The number of past periods used as input features for time-series forecasting." ;
+                        rdfs:label "has lookback window" .
+
+###  http://w3id.org/mlso/hasSeasonality
+mlso:hasSeasonality rdf:type owl:DatatypeProperty ;
+                    rdfs:domain mls:Data ;
+                    rdfs:range xsd:string ;
+                    dcterms:description "The seasonality period of the time series (e.g., 7 for weekly, 12 for monthly)." ;
+                    rdfs:label "has seasonality" .
+
+###  http://w3id.org/mlso/hasFrequency
+mlso:hasFrequency rdf:type owl:DatatypeProperty ;
+                  rdfs:domain mls:Data ;
+                  rdfs:range xsd:string ;
+                  dcterms:description "The frequency of the time series data (e.g., D for daily, H for hourly, min for minutely)." ;
+                  rdfs:label "has frequency" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : NLP Dataset Properties
+#################################################################
+
+###  http://w3id.org/mlso/hasVocabularySize
+mlso:hasVocabularySize rdf:type owl:DatatypeProperty ;
+                        rdfs:domain mls:Data ;
+                        rdfs:range xsd:int ;
+                        dcterms:description "The number of unique tokens in the text vocabulary." ;
+                        rdfs:label "has vocabulary size" .
+
+###  http://w3id.org/mlso/hasMaxSequenceLength
+mlso:hasMaxSequenceLength rdf:type owl:DatatypeProperty ;
+                          rdfs:domain mls:Data ;
+                          rdfs:range xsd:int ;
+                          dcterms:description "The maximum length of text sequences in the dataset." ;
+                          rdfs:label "has max sequence length" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : Dataset Metadata
+#################################################################
+
+###  http://w3id.org/mlso/hasRowCount
+mlso:hasRowCount rdf:type owl:DatatypeProperty ;
+                 rdfs:domain mls:Dataset ;
+                 rdfs:range xsd:long ;
+                 dcterms:description "The number of rows/instances in the dataset." ;
+                 rdfs:label "has row count" .
+
+###  http://w3id.org/mlso/hasFeatureCount
+mlso:hasFeatureCount rdf:type owl:DatatypeProperty ;
+                      rdfs:domain mls:Dataset ;
+                      rdfs:range xsd:int ;
+                      dcterms:description "The number of features in the dataset." ;
+                      rdfs:label "has feature count" .
+
+###  http://w3id.org/mlso/hasTargetFeature
+mlso:hasTargetFeature rdf:type owl:DatatypeProperty ;
+                      rdfs:domain mls:Dataset ;
+                      rdfs:range xsd:string ;
+                      dcterms:description "The name of the target/label column in the dataset." ;
+                      rdfs:label "has target feature" .
+
+###  http://w3id.org/mlso/hasDatasetSource
+mlso:hasDatasetSource rdf:type owl:DatatypeProperty ;
+                       rdfs:domain mls:Dataset ;
+                       rdfs:range xsd:string ;
+                       dcterms:description "The source of the dataset (e.g., kaggle, uci, synthetic)." ;
+                       rdfs:label "has dataset source" .
+
+###  http://w3id.org/mlso/hasParadigm
+mlso:hasParadigm rdf:type owl:DatatypeProperty ;
+                 rdfs:domain mls:Algorithm ;
+                 rdfs:range xsd:string ;
+                 dcterms:description "The ML training paradigm (e.g., supervised, self-supervised, knowledge-distillation)." ;
+                 rdfs:label "has paradigm" .
+
+###  http://w3id.org/mlso/hasFramework
+mlso:hasFramework rdf:type owl:DatatypeProperty ;
+                  rdfs:domain mls:Software ;
+                  rdfs:range xsd:string ;
+                  dcterms:description "The ML framework used (e.g., pytorch, tensorflow, sklearn)." ;
+                  rdfs:label "has framework" .
+
+###  http://w3id.org/mlso/hasRole
+mlso:hasRole rdf:type owl:DatatypeProperty ;
+             rdfs:domain mls:Algorithm ;
+             rdfs:range xsd:string ;
+             dcterms:description "The role of an algorithm in a pipeline (e.g., student, teacher, encoder)." ;
+             rdfs:label "has role" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : Run Metadata
+#################################################################
+
+###  http://w3id.org/mlso/hasEntryPoint
+mlso:hasEntryPoint rdf:type owl:DatatypeProperty ;
+                    rdfs:domain mls:Run ;
+                    rdfs:range xsd:string ;
+                    dcterms:description "The name of the entry point script that initiated the run." ;
+                    rdfs:label "has entry point" .
+
+###  http://w3id.org/mlso/hasLifecycleStage
+mlso:hasLifecycleStage rdf:type owl:DatatypeProperty ;
+                        rdfs:domain mls:Run ;
+                        rdfs:range xsd:string ;
+                        dcterms:description "The lifecycle stage of the run (e.g., active, deleted)." ;
+                        rdfs:label "has lifecycle stage" .
+
+###  http://w3id.org/mlso/hasSourceGitCommit
+mlso:hasSourceGitCommit rdf:type owl:DatatypeProperty ;
+                         rdfs:domain mls:Run ;
+                         rdfs:range xsd:string ;
+                         dcterms:description "The Git commit hash of the source code at the time of the run." ;
+                         rdfs:label "has source git commit" .
+
+
+#################################################################
+#    MLSO Enhancement Phase 3+ : Object Properties
+#################################################################
+
+###  http://w3id.org/mlso/hasDataset
+mlso:hasDataset rdf:type owl:ObjectProperty ;
+                rdfs:domain mls:Run ;
+                rdfs:range mls:Dataset ;
+                dcterms:description "A relation between a run and the dataset it operates on." ;
+                rdfs:label "has dataset" .
+
+###  http://w3id.org/mlso/hasParentRun
+mlso:hasParentRun rdf:type owl:ObjectProperty ;
+                   rdfs:domain mls:Run ;
+                   rdfs:range mls:Run ;
+                   dcterms:description "A relation between a child run and its parent run (e.g., a downstream run referencing a pretext run)." ;
+                   rdfs:label "has parent run" .
+
+###  http://w3id.org/mlso/hasPretrainRun
+mlso:hasPretrainRun rdf:type owl:ObjectProperty ;
+                     rdfs:domain mls:Run ;
+                     rdfs:range mls:Run ;
+                     dcterms:description "A relation between a downstream run and the pretext run it uses representations from." ;
+                     rdfs:label "has pretrain run" .
+
+###  http://w3id.org/mlso/hasImageSource
+mlso:hasImageSource rdf:type owl:ObjectProperty ;
+                    rdfs:domain mls:Data ;
+                    rdfs:range mls:Dataset ;
+                    dcterms:description "The source dataset for images in a multi-modal pipeline." ;
+                    rdfs:label "has image source" .
+
+###  http://w3id.org/mlso/hasTextSource
+mlso:hasTextSource rdf:type owl:ObjectProperty ;
+                   rdfs:domain mls:Data ;
+                   rdfs:range mls:Dataset ;
+                   dcterms:description "The source dataset for text in a multi-modal pipeline." ;
+                   rdfs:label "has text source" .
+
+###  http://w3id.org/mlso/hasFineTuningMethod
+mlso:hasFineTuningMethod rdf:type owl:DatatypeProperty ;
+                          rdfs:domain mls:Model ;
+                          rdfs:range xsd:string ;
+                          dcterms:description "The fine-tuning method used (e.g., lora, qlora, full-parameter)." ;
+                          rdfs:label "has fine tuning method" .
+
+###  http://w3id.org/mlso/hasEstimatorClass
+mlso:hasEstimatorClass rdf:type owl:DatatypeProperty ;
+                        rdfs:domain mls:Algorithm ;
+                        rdfs:range xsd:string ;
+                        dcterms:description "The fully qualified Python class name of the estimator." ;
+                        rdfs:label "has estimator class" .
+
+###  http://w3id.org/mlso/hasEstimatorName
+mlso:hasEstimatorName rdf:type owl:DatatypeProperty ;
+                      rdfs:domain mls:Algorithm ;
+                      rdfs:range xsd:string ;
+                      dcterms:description "The simple name of the estimator." ;
+                      rdfs:label "has estimator name" .
 
 
 ###  http://www.w3.org/ns/dcat#downloadURL

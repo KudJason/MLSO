@@ -18901,3 +18901,50 @@ mlso:hasDistillationLoss rdf:type owl:ObjectProperty ;
     skos:definition """FlashAttention computes attention faster with less memory using IO-awareness and tiling."""@en ;
     dcterms:source <https://arxiv.org/abs/2205.14135> .
 
+#################################################################
+#    MLSO Enhancement: Adapter Type Concepts
+#################################################################
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/LoRA
+:LoRA a skos:Concept ;
+    skos:prefLabel "LoRA" ;
+    skos:altLabel "Low-Rank Adaptation" ;
+    skos:definition """LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning technique that adds low-rank decomposition matrices to existing weight matrices. It reduces computational cost by only training a small number of parameters while keeping pretrained weights frozen. Common configurations include rank r and scaling factor alpha."""@en ;
+    dcterms:source <https://arxiv.org/abs/2106.09685> .
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/QLoRA
+:QLoRA a skos:Concept ;
+    skos:prefLabel "QLoRA" ;
+    skos:altLabel "Quantized Low-Rank Adaptation" ;
+    skos:definition """QLoRA (Quantized LoRA) combines 4-bit quantization with LoRA fine-tuning to reduce memory requirements. It quantizes the frozen base model to 4-bit NormalFloat (NF4) and adds trainable low-rank decomposition matrices. Enables fine-tuning large models (e.g., 65B parameters) on a single GPU."""@en ;
+    dcterms:source <https://arxiv.org/abs/2305.14314> .
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/AdaLoRA
+:AdaLoRA a skos:Concept ;
+    skos:prefLabel "AdaLoRA" ;
+    skos:altLabel "Adaptive Low-Rank Adaptation" ;
+    skos:definition """AdaLoRA (Adaptive LoRA) automatically adjusts the rank of LoRA modules based on importance scoring. Instead of using a fixed rank for all layers, it allocates more parameters to important layers and fewer to less important ones, improving efficiency and performance."""@en ;
+    dcterms:source <https://arxiv.org/abs/2303.10512> .
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/PrefixTuning
+:PrefixTuning a skos:Concept ;
+    skos:prefLabel "Prefix Tuning" ;
+    skos:altLabel "Soft Prompt Tuning" ;
+    skos:definition """Prefix Tuning prepends a trainable continuous prompt (soft prompt) to the input sequence for language model fine-tuning. Unlike LoRA which modifies weight matrices, Prefix Tuning adds trainable parameters only at the input layer, keeping all model weights frozen."""@en ;
+    dcterms:source <https://arxiv.org/abs/2101.00190> .
+
+#################################################################
+#    MLSO Enhancement: Knowledge Distillation Loss Concepts
+#################################################################
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/KL-divergence-distillation
+:KL-divergence-distillation a skos:Concept ;
+    skos:prefLabel "KL Divergence Distillation" ;
+    skos:definition """KL Divergence (Kullback-Leibler divergence) is used as a distillation loss to measure how much information is lost when using a student distribution to approximate a teacher distribution. The student is trained to minimize KL(teacher || student), effectively matching soft probability distributions."""@en .
+
+###  http://w3id.org/mlso/vocab/ml_algorithm/MSE-distillation
+:MSE-distillation a skos:Concept ;
+    skos:prefLabel "MSE Distillation" ;
+    skos:altLabel "Mean Squared Error Distillation" ;
+    skos:definition """MSE (Mean Squared Error) distillation uses the mean squared error between teacher and student output logits or hidden representations as the distillation loss. Common in response-level distillation where the student learns to match the teacher's direct outputs."""@en .
+
